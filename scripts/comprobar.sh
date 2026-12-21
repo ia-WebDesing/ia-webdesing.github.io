@@ -216,7 +216,11 @@ IGNORAR_ESQUEMA = ("mailto:", "tel:", "javascript:", "data:")
 
 def ruta_local_desde_absoluta(path):
     p = unquote(path).lstrip("/")
-    return os.path.normpath(os.path.join(ROOT, p))
+    destino = os.path.normpath(os.path.join(ROOT, p))
+    raiz = os.path.normpath(ROOT)
+    if destino != raiz and not destino.startswith(raiz + os.sep):
+        return os.path.join(raiz, "__fuera_de_la_raiz__")
+    return destino
 
 
 def resolver(url, base_dir, fichero_actual):
@@ -609,7 +613,7 @@ try:
             rojo("index.html: JSON-LD inválido (" + str(e) + ")")
             continue
         nodos = datos.get("@graph", [datos]) if isinstance(datos, dict) else datos
-        if "sameAs" in b:
+        if any(isinstance(n, dict) and "sameAs" in n for n in nodos):
             rojo("index.html: JSON-LD con sameAs")
         orgs = [n for n in nodos if isinstance(n, dict) and n.get("@type") == "Organization"]
         if not orgs:
