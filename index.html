@@ -1,752 +1,687 @@
-<!DOCTYPE html>
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Asistente de IA para pymes y autónomos | WebDesign</title>
-<meta content="Asistente de IA para pymes y autónomos: responde por WhatsApp y correo 24/7, organiza citas y prepara presupuestos. Desde Castellón para toda España." name="description"/>
-<meta content="website" property="og:type"/>
-<meta content="Asistente de IA para pymes y autónomos | WebDesign" property="og:title"/>
-<meta content="Asistente de IA para pymes y autónomos: responde por WhatsApp y correo 24/7, organiza citas y prepara presupuestos. Desde Castellón para toda España." property="og:description"/>
-<meta content="https://www.ia-webdesing.es/og-imagen.jpg" property="og:image"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="https://www.ia-webdesing.es/og-imagen.jpg" name="twitter:image"/>
-<meta content="#080B12" name="theme-color"/>
-<style>
-    :root { --ink:#080B12; --panel:#101722; --panel-2:#141d2a; --blue:#173b78; --gold:#C5A15A; --gold-light:#ead5a8; --white:#f8f8f6; --muted:#c1c8d1; --line:rgba(197,161,90,.34); }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; color:var(--white); background:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
-    a { color:inherit; }
-    .wrap { width:min(1160px,calc(100% - 42px)); margin:0 auto; }
-    .site-header { position:sticky; top:0; z-index:20; background:rgba(8,11,18,.96); border-bottom:1px solid rgba(197,161,90,.25); backdrop-filter:blur(12px); transition:transform .22s ease; will-change:transform; }
-    .site-header.is-hidden { transform:translateY(calc(-100% - 2px)); }
-    .header-reopen-tab { position:fixed; top:0; left:50%; z-index:21; display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:6px 14px 8px; border:1px solid rgba(197,161,90,.55); border-top:0; border-radius:0 0 14px 14px; background:rgba(8,11,18,.97); color:var(--gold-light); font-size:.82rem; font-weight:850; letter-spacing:.02em; box-shadow:0 10px 25px rgba(0,0,0,.35); cursor:pointer; visibility:hidden; opacity:0; pointer-events:none; transform:translate(-50%,-110%); transition:transform .22s ease,opacity .18s ease,visibility 0s linear .22s; }
-    .header-reopen-tab.is-visible { visibility:visible; opacity:1; pointer-events:auto; transform:translate(-50%,0); transition:transform .22s ease,opacity .18s ease,visibility 0s; }
-    .header-reopen-tab:focus-visible { outline:2px solid var(--gold-light); outline-offset:3px; }
-    @media (prefers-reduced-motion:reduce) { .site-header,.header-reopen-tab { transition:none; } }
-    .nav { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:22px; }
-    .brand { display:block; flex:0 0 auto; line-height:0; }
-    .brand-logo { display:block; width:min(310px,31vw); height:auto; border-radius:4px; filter:drop-shadow(0 5px 16px rgba(0,0,0,.35)); }
-    .nav-links { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:17px; }
-    .nav-links a:not(.button) { text-decoration:none; color:#e5e9f0; font-size:.9rem; font-weight:700; }
-    .nav-links a:not(.button):hover { color:var(--gold-light); }
-    .button { display:inline-flex; justify-content:center; align-items:center; min-height:48px; padding:11px 20px; border-radius:999px; color:#15130f; background:linear-gradient(135deg,#e8cf96,var(--gold)); text-decoration:none; font-weight:900; box-shadow:0 8px 24px rgba(197,161,90,.2); transition:transform .18s ease,filter .18s ease; }
-    .button:hover { transform:translateY(-2px); filter:brightness(1.05); }
-    .button.outline { color:var(--white); border:1px solid rgba(255,255,255,.32); background:transparent; box-shadow:none; }
-    .eyebrow { color:var(--gold-light); font-size:.78rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; } #visibilidad .section-head > .eyebrow { font-size:.897rem; }
-    .hero { padding:58px 0 64px; background:radial-gradient(ellipse at 82% 5%,rgba(23,59,120,.5),transparent 35%),linear-gradient(145deg,#080B12,#0e1724 60%,#080B12); }
-    .hero-grid { display:grid; grid-template-columns:1fr; align-items:start; gap:16px; }
-    .hero-visual { width:100%; max-width:960px; margin:18px 0 0; }
-    h1 { margin:14px 0 18px; max-width:850px; font-size:clamp(2.1rem,4.5vw,3.7rem); line-height:1.04; letter-spacing:-.045em; }
-    h1 .gold { color:var(--gold-light); }
-    .hero-copy p { max-width:640px; margin:0; color:#d6dce4; font-size:1.08rem; }
-    .hero-tagline { display:block; margin-top:17px; color:var(--gold-light); font-size:clamp(1.2rem,2vw,1.65rem); line-height:1.25; font-weight:900; letter-spacing:.01em; }
-    .hero-handoff-note { max-width:860px; margin:16px auto 0 !important; padding:12px 18px; border:1px solid rgba(197,161,90,.24); border-radius:12px; background:rgba(255,255,255,.045); color:#e5e9ee !important; font-size:1rem !important; line-height:1.5; text-align:center !important; }
-    .hero-handoff-note strong { display:block; margin:0 0 5px; color:var(--gold-light); font-size:clamp(1.2rem,2.3vw,1.65rem); line-height:1.25; font-weight:900; }
-    #inicio .hero-copy > .hero-tagline { margin-top:12px; }
-    .ai-badge { display:flex; align-items:center; gap:12px; max-width:670px; margin-top:18px; padding:13px 15px; border:1px solid var(--line); border-radius:15px; background:rgba(197,161,90,.08); }
-    .ai-badge span { flex:0 0 40px; display:grid; place-items:center; width:40px; height:40px; border-radius:13px; color:var(--gold-light); background:rgba(197,161,90,.15); font-weight:950; }
-    .ai-badge p { margin:0 !important; color:#d6dce4; font-size:.92rem !important; }
-    .modernization-note { max-width:670px; margin-top:14px; padding:12px 15px; border-left:3px solid var(--gold); border-radius:0 13px 13px 0; background:rgba(23,59,120,.16); color:#d6dce4; font-size:.94rem; }
-    .connector-pills { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:0 auto 26px; }
-    .connector-pill { padding:8px 13px; border:1px solid rgba(197,161,90,.38); border-radius:999px; background:#101722; color:#e7eaf0; font-size:.9rem; font-weight:750; }
-    .connector-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-    .connector-card { padding:21px; border:1px solid rgba(197,161,90,.3); border-radius:17px; background:linear-gradient(145deg,#111925,#0a1018); }
-    .connector-card h3 { margin:0 0 8px; font-size:1.05rem; }
-    .connector-card p { margin:0; color:var(--muted); font-size:.92rem; }
-    .sector-connection-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin-top:25px; }
-    .sector-connection { padding:18px; border-radius:16px; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.09); }
-    .sector-connection h3 { margin:0 0 7px; color:var(--gold-light); font-size:1rem; }
-    .sector-connection p { margin:0; color:var(--muted); font-size:.91rem; }
-    .connector-disclaimer { max-width:850px; margin:20px auto 0; color:#c6cdd6; text-align:center; font-size:.9rem; }
-    .sample-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:930px; margin:0 auto; }
-    .sample-card { padding:24px; border:1px solid var(--gold); border-radius:20px; background:linear-gradient(145deg,#111925,#080B12); box-shadow:0 16px 40px rgba(0,0,0,.25); }
-    .sample-card-head { display:flex; align-items:center; gap:13px; padding-bottom:16px; margin-bottom:10px; border-bottom:1px solid rgba(197,161,90,.27); }
-    .logo-placeholder { display:grid; place-items:center; flex:0 0 56px; width:56px; height:56px; border:1px dashed rgba(197,161,90,.7); border-radius:13px; color:var(--gold-light); font-size:.7rem; font-weight:900; text-align:center; }
-    .sample-card-head strong,.sample-card-head b { display:block; color:var(--white); }
-    .sample-card-head small { display:block; margin-top:2px; color:var(--gold-light); }
-    .sample-line { display:flex; justify-content:space-between; gap:15px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.08); color:#d7dde5; font-size:.92rem; }
-    .sample-line b { color:#e9d7ad; }
-    .sample-caption { padding-top:14px; color:var(--muted); font-size:.82rem; }
-    .original-example { max-width:470px; margin:30px auto 0; }
-    .original-example img { display:block; width:100%; height:auto; border:1px solid rgba(197,161,90,.45); border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,.3); }
-    .original-example figcaption { margin-top:10px; color:#c6cdd6; text-align:center; font-size:.88rem; }
-    .hero-image { display:block; width:100%; max-height:560px; object-fit:cover; border-radius:22px; border:1px solid rgba(197,161,90,.55); box-shadow:0 25px 70px rgba(0,0,0,.45); }
-    .hero-image-wrap { position:relative; }
-    .hero-image-cta { position:absolute; left:28.5%; top:82.5%; width:43%; height:10.5%; display:block; border-radius:18px; }
-    .hero-image-cta:focus-visible { outline:3px solid #fff; outline-offset:3px; }
-    .hero-image-note { max-width:620px; margin:10px auto 0; color:#c6cdd6; text-align:center; font-size:.8rem; line-height:1.45; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
-    .section { padding:58px 0; }
-    .section.alt { background:#0c121b; border-top:1px solid rgba(255,255,255,.045); border-bottom:1px solid rgba(255,255,255,.045); }
-    .section-head { max-width:790px; margin:0 auto 24px; text-align:center; }
-    .section-head h2 { margin:8px 0 12px; font-size:clamp(1.9rem,3.8vw,3.1rem); line-height:1.1; letter-spacing:-.035em; }
-    .section-head p { margin:0; color:var(--muted); }
-    .contrast { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-    .contrast-card { padding:26px; border-radius:20px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(150deg,#111925,#0c121b); }
-    .contrast-card.with { border-color:var(--line); background:radial-gradient(circle at 100% 0,rgba(23,59,120,.32),transparent 50%),linear-gradient(150deg,#141c27,#0b1118); }
-    .contrast-label { display:inline-block; padding:5px 11px; border-radius:999px; color:var(--gold-light); background:rgba(197,161,90,.12); font-size:.78rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
-    .contrast-card h3 { margin:13px 0 9px; font-size:1.3rem; }
-    .contrast-card p { margin:0; color:var(--muted); }
-    .soft-note { margin:20px auto 0; max-width:780px; text-align:center; color:#d5dbe3; }
-    .benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; } .promo-benefits { grid-template-columns:repeat(2,minmax(0,1fr)); } .benefits .learning-card { grid-column:1/-1; display:grid; grid-template-columns:54px minmax(0,1fr); gap:6px 18px; align-items:start; } .benefits .learning-card .icon { grid-column:1; grid-row:1; } .benefits .learning-card .learning-copy { grid-column:2; } .benefits .learning-card h3 { margin:0 0 8px; text-align:left; } .benefits .learning-card p { margin:0; text-align:justify; }
-    .card { min-height:175px; padding:21px; border:1px solid var(--line); border-radius:19px; background:linear-gradient(150deg,rgba(255,255,255,.065),rgba(255,255,255,.02)); }
-    .icon { display:inline-grid; place-items:center; width:44px; height:44px; margin-bottom:15px; border-radius:14px; color:var(--gold-light); background:rgba(197,161,90,.13); border:1px solid rgba(197,161,90,.35); font-size:1.25rem; font-weight:950; }
-    .card h3 { margin:0 0 8px; font-size:1.12rem; }
-    .card p { margin:0; color:var(--muted); font-size:.96rem; }
-    .sectors { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-    .sector { min-height:60px; display:flex; align-items:center; padding:13px 16px; border-radius:15px; border:1px solid rgba(197,161,90,.29); background:linear-gradient(135deg,rgba(23,59,120,.22),rgba(255,255,255,.03)); font-weight:750; }
-    .sector::before { content:""; flex:0 0 8px; width:8px; height:8px; margin-right:11px; border-radius:50%; background:var(--gold); }
-    .center-note { margin:20px auto 0; max-width:820px; color:var(--muted); text-align:center; }
-    .section-visual { max-width:860px; margin:30px auto 0; }
-    .section-visual img { display:block; width:100%; height:auto; border:1px solid rgba(197,161,90,.35); border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.3); }
-    .section-visual figcaption { margin-top:9px; color:var(--muted); text-align:center; font-size:.88rem; }
-    .section-visual.portrait { max-width:510px; }
-    .starter-layout { display:flex; flex-direction:column; gap:20px; align-items:stretch; }
-    .starter-visual { max-width:860px; margin:0 auto; }
-    .starter-visual figcaption { margin:0 0 10px; }
-    .pain-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:28px 0; }
-    .pain-point { padding:20px; border:1px solid rgba(197,161,90,.32); border-radius:18px; background:linear-gradient(145deg,#111925,#0a1018); }
-    .pain-point span { color:var(--gold-light); font-size:.75rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
-    .pain-point h3 { margin:9px 0 7px; font-size:1.06rem; line-height:1.25; }
-    .pain-point p { margin:0; color:var(--muted); font-size:.92rem; }
-    .starter-section { padding:18px 0 22px; background:linear-gradient(180deg,#090e16,#0c111a); }
-    .starter-hook { display:grid; grid-template-columns:1fr 1.15fr; gap:8px 30px; align-items:center; margin:0; padding:29px 32px; border:1px solid rgba(197,161,90,.62); border-left:5px solid var(--gold); border-radius:20px; background:radial-gradient(circle at 96% 0,rgba(197,161,90,.2),transparent 43%),linear-gradient(145deg,#151c27,#0a1018); box-shadow:0 16px 38px rgba(0,0,0,.26); }
-    .starter-hook .eyebrow { grid-column:1/-1; margin:0; }
-    .starter-hook h2 { grid-column:1; margin:0; font-size:clamp(1.3rem,2.2vw,1.7rem); line-height:1.2; }
-    .starter-hook p { grid-column:2; margin:0; color:#e0e4e9; font-size:1.02rem; }
-    .starter-hook .button { grid-column:2; justify-self:start; margin-top:7px; }
-    .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; counter-reset:step; }
-    .step { padding:23px; border-radius:18px; border:1px solid rgba(255,255,255,.09); background:var(--panel); }
-    .step::before { counter-increment:step; content:"0" counter(step); display:block; margin-bottom:12px; color:var(--gold); font-weight:950; letter-spacing:.12em; }
-    .step h3 { margin:0 0 8px; }
-    .step p { margin:0; color:var(--muted); font-size:.95rem; }
-    .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
-    .gallery figure { margin:0; }
-    .gallery img { display:block; width:100%; height:auto; border-radius:17px; border:1px solid rgba(197,161,90,.32); box-shadow:0 14px 38px rgba(0,0,0,.28); }
-    .gallery figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; }
-    .communication-examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; max-width:1000px; margin:24px auto 0; }
-    .communication-examples figure,.communication-examples .original-example,.communication-examples .section-visual { max-width:none; margin:0; }
-    .founder-panel { display:grid; grid-template-columns:.8fr 1.2fr; gap:26px; align-items:center; padding:32px; border:1px solid var(--line); border-radius:23px; background:radial-gradient(circle at 0 50%,rgba(23,59,120,.27),transparent 35%),linear-gradient(140deg,#111925,#0a1018); }
-    .founder-mark { display:grid; place-items:center; min-height:190px; padding:20px; border-radius:18px; background:#080B12; border:1px solid rgba(197,161,90,.23); }
-    .founder-mark img { width:min(250px,90%); height:auto; }
-    .founder-copy h2 { margin:0 0 9px; font-size:clamp(1.7rem,3vw,2.5rem); line-height:1.12; }
-    .founder-copy p { margin:0 0 12px; color:var(--muted); }
-    .socials { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-    .social-chip { display:inline-flex; padding:8px 12px; border:1px solid rgba(197,161,90,.4); border-radius:999px; color:var(--gold-light); font-size:.9rem; text-decoration:none; }
-    .social-chip.pending { color:#d4dae1; border-style:dashed; }
-    .social-note { margin:10px 0 0 !important; font-size:.82rem; }
-    .pricing { max-width:900px; margin:0 auto; padding:38px; text-align:center; border:1px solid var(--gold); border-radius:26px; background:radial-gradient(circle at 50% 0,rgba(197,161,90,.18),transparent 52%),linear-gradient(150deg,#111925,#080B12); box-shadow:0 18px 55px rgba(0,0,0,.34); }
-    .pricing h2 { margin:7px 0 10px; font-size:clamp(1.9rem,3.6vw,2.8rem); line-height:1.1; }
-    .pricing-intro { max-width:660px; margin:0 auto 23px; color:var(--muted); }
-    .price-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:22px 0 17px; } .digital-services-callout { margin:26px 0 12px; padding:24px 28px; border:1px solid rgba(197,161,90,.62); border-left:5px solid var(--gold); border-radius:20px; background:linear-gradient(145deg,#151c27,#0a1018); box-shadow:0 16px 38px rgba(0,0,0,.22); } .digital-services-callout h3 { margin:0 0 9px; color:var(--gold); } .digital-services-callout p { margin:0; color:var(--muted); } .price-comparison-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:1000px; margin:28px auto 34px; align-items:start; } .price-comparison-grid figure { margin:0; text-align:center; } .price-comparison-grid img { display:block; width:100%; height:auto; border:1px solid rgba(197,161,90,.35); border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.3); } .price-comparison-grid figcaption { margin-top:9px; color:var(--muted); text-align:center; font-size:.88rem; } .pricing-note { color:var(--muted); font-size:.9rem; margin:8px 0 18px; }
-    .price-card { padding:22px 15px; border:1px solid rgba(197,161,90,.48); border-radius:17px; background:rgba(8,11,18,.76); }
-    .price-card h3 { margin:0 0 7px; color:#e8e1d0; font-size:1rem; }
-    .price-card ul { margin:14px 0 0; padding-left:1.15rem; color:var(--muted); text-align:left; font-size:.9rem; }
-    .price-card li { margin:7px 0; }
-    .price-perks { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:20px 0 8px; }
-    .price-perks span { padding:9px 13px; border:1px solid rgba(197,161,90,.42); border-radius:999px; background:rgba(197,161,90,.08); color:#e8e1d0; font-size:.88rem; }
-    .sector-tier { margin:20px 0 26px; }
-    .sector-tier h3 { margin:0 0 12px; color:var(--gold-light); font-size:1.08rem; }
-    .case-study { margin-top:28px; padding:25px; border:1px solid rgba(197,161,90,.48); border-radius:20px; background:linear-gradient(145deg,#111925,#0a1018); }
-    .case-study h3 { margin:7px 0 12px; font-size:1.35rem; }
-    .case-study p { color:var(--muted); }
-    .case-study ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 24px; margin:0; padding-left:1.2rem; color:var(--muted); }
-    .case-study li { padding-left:4px; }
-    .case-study-note { margin:14px 0 0 !important; font-size:.86rem; }
-    .price-value { color:var(--gold-light); font-size:clamp(1.55rem,3vw,2.05rem); font-weight:950; line-height:1.15; }
-    .pricing small { display:block; max-width:700px; margin:12px auto 0; color:#c6cdd6; }
-    .pricing .button { margin-top:21px; }
-    .faq-list { max-width:880px; margin:0 auto; display:grid; gap:10px; }
-    details { border:1px solid rgba(197,161,90,.3); border-radius:15px; background:#0e1621; padding:0 18px; }
-    summary { cursor:pointer; padding:17px 28px 17px 0; font-weight:850; list-style:none; position:relative; }
-    summary::-webkit-details-marker { display:none; }
-    summary::after { content:"+"; position:absolute; right:1px; top:12px; color:var(--gold); font-size:1.35rem; }
-    details[open] summary::after { content:"−"; }
-    details p { margin:0; padding:0 0 17px; color:var(--muted); }
-    .final-cta { padding:62px 0; text-align:center; background:linear-gradient(130deg,#111b29,#090e16); border-top:1px solid var(--line); }
-    .final-cta h2 { margin:8px 0 10px; font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.1; }
-    .final-cta p { max-width:720px; margin:0 auto; color:var(--muted); }
-    .final-cta .button { margin-top:22px; }
-    .final-cta .mini-note { margin-top:8px; font-size:.88rem; }
-    .contact-number { margin:12px 0 0 !important; color:var(--gold-light) !important; font-weight:850; }
-    footer { padding:28px 0 36px; background:#05070c; border-top:1px solid rgba(255,255,255,.08); color:#b8c0ca; font-size:.9rem; }
-    .footer-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; }
-    .footer-brand { width:min(100%,430px); max-width:430px; display:grid; grid-template-columns:minmax(0,52%) minmax(0,1fr); column-gap:8px; align-items:center; }
-    .footer-brand img { display:block; grid-column:1; grid-row:1; width:min(220px,100%); height:auto; margin:0; }
-    .footer-verse { grid-column:2; grid-row:1; margin:0; color:#3d4b62; font-size:7px; font-weight:650; line-height:1.25; text-align:right; user-select:none; -webkit-user-select:none; -moz-user-select:none; }
-    .footer-verse-title { display:flex; justify-content:flex-end; align-items:center; gap:3px; margin-bottom:2px; white-space:nowrap; }
-    .footer-verse-book { display:inline-flex; flex:none; width:7px; height:7px; color:#fff; }
-    .footer-verse-book svg { display:block; width:100%; height:100%; }
-    .footer-location { grid-column:1/-1; margin:8px 0 0; }
-    .footer-copy { max-width:580px; }
-    .footer-copy strong { display:block; margin-bottom:3px; color:var(--white); }
-    @media (min-width:1025px) { .footer-row { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1fr); gap:clamp(28px,4vw,56px); align-items:center; } .footer-brand { justify-self:start; } .footer-copy { width:100%; justify-self:end; } }
-    @media (max-width:980px) { .nav { padding:12px 0; align-items:flex-start; flex-direction:column; } .brand-logo { width:min(310px,65vw); } .nav-links { justify-content:flex-start; } .hero-grid { grid-template-columns:1fr; } .hero-image { max-width:650px; margin:0 auto; } .benefits { grid-template-columns:repeat(2,minmax(0,1fr)); } .sectors { grid-template-columns:repeat(2,minmax(0,1fr)); } .connector-grid,.sector-connection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .pain-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .starter-layout { grid-template-columns:1fr; } .starter-visual { max-width:760px; margin:0 auto; } .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media (max-width:620px) { .benefits .learning-card { grid-template-columns:42px minmax(0,1fr); } .wrap { width:min(100% - 30px,1160px); } .nav { gap:10px; } .nav-links { gap:10px 13px; } .nav-links a:not(.button) { font-size:.84rem; } .nav-links .button { min-height:42px; padding:8px 13px; font-size:.88rem; } .hero { padding:42px 0 48px; } .section { padding:53px 0; } .contrast,.benefits,.steps,.gallery,.communication-examples,.price-grid,.price-comparison-grid,.connector-grid,.sector-connection-grid,.sample-grid,.case-study ul,.pain-grid { grid-template-columns:1fr; } .starter-hook { grid-template-columns:1fr; padding:23px; } .starter-hook h2,.starter-hook p,.starter-hook .button { grid-column:1; } .card { min-height:auto; } .founder-panel { grid-template-columns:1fr; padding:22px; } .founder-mark { min-height:140px; } .pricing { padding:25px 18px; } .sample-line { flex-direction:column; gap:3px; } .footer-row { align-items:flex-start; flex-direction:column; } }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
-  
-    .visual-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:1000px; margin:28px auto 0; align-items:start; }
-    .visual-row .section-visual { max-width:none; margin:0; }
-    .section-subtitle { margin:25px 0 12px; color:var(--gold-light); text-align:center; font-size:1.18rem; }
-    .faq-groups { max-width:880px; margin:0 auto; display:grid; gap:22px; }
-    .faq-group h3 { margin:0 0 10px; color:var(--gold-light); font-size:1.05rem; }
-    .faq-group-list { display:grid; gap:9px; }
-    @media (max-width:620px) { .visual-row { grid-template-columns:1fr; } }
-
-/* Ritmo visual centrado con párrafos legibles */
-main > section:not(#preguntas) .section-head,
-#inicio .hero-copy,
-#precio,
-#contacto .wrap { text-align:center; }
-main > section:not(#preguntas) .section-head h2,
-main > section:not(#preguntas) .section-subtitle,
-main > section:not(#preguntas) .card h3,
-#precio .price-card h3,
-#visibilidad .digital-services-callout h3,
-.starter-hook h3 { text-align:center; }
-main > section:not(#preguntas) .section-head > p,
-main > section:not(#preguntas) .card p,
-#inicio .hero-copy > p,
-#precio .pricing-intro,
-#precio .pricing-note,
-#visibilidad .digital-services-callout p,
-.starter-hook p { max-width:780px; margin-left:auto; margin-right:auto; text-align:justify; }
-main > section:not(#preguntas) .actions,
-#precio .price-perks { justify-content:center; }
-#precio .price-card .price-value { text-align:center; }
-#precio .price-card ul,
-#precio .price-card li { text-align:left; }
-#visibilidad .digital-services-callout { text-align:center; }
-#soluciones .learning-card { grid-template-columns:1fr; justify-items:center; gap:8px; text-align:center; }
-#soluciones .learning-card .icon { grid-column:1; grid-row:auto; margin:0 auto; }
-#soluciones .learning-card .learning-copy { grid-column:1; max-width:860px; margin:0 auto; text-align:center; }
-#soluciones .learning-card h3 { text-align:center; }
-#soluciones .learning-card p { max-width:860px; margin:0 auto; text-align:justify; }
-#preguntas,
-#preguntas .faq-group,
-#preguntas details,
-#preguntas summary,
-#preguntas p { text-align:left; }
-#muestras figure figcaption { text-align:center; }
-#quienes .founder-panel { text-align:center; }
-#quienes .founder-panel p { max-width:780px; margin-left:auto; margin-right:auto; text-align:justify; }
-
-
-/* Centrado fino de los bloques señalados */
-#inicio .hero-copy > p { max-width:780px; margin:0 auto; text-align:center; }
-#inicio .hero-copy > p.hero-handoff-note { max-width:860px; margin:16px auto 0 !important; text-align:center !important; }
-#inicio .hero-copy > .hero-tagline { margin-top:12px !important; font-size:clamp(1.2rem,2vw,1.65rem); font-weight:900; }
-#inicio .ai-badge { width:100%; max-width:860px; margin:18px auto 0; justify-content:center; text-align:center; }
-#inicio .ai-badge p { max-width:780px; margin:0 auto !important; text-align:center !important; }
-#inicio .modernization-note { max-width:860px; margin:14px auto 0; text-align:center; }
-#contacto .contact-number,
-#contacto .mini-note { max-width:780px; margin-left:auto !important; margin-right:auto !important; text-align:center !important; }
-
-#inicio .hero-copy > h1 { text-align:center; margin-left:auto; margin-right:auto; }
-
-/* Eje común para todo el bloque de portada; el logo de navegación no se modifica */
-#inicio .hero-grid { justify-items:center; }
-#inicio .hero-copy { width:100%; max-width:1160px; margin-left:auto; margin-right:auto; text-align:center; }
-#inicio .hero-copy > .eyebrow,
-#inicio .hero-copy > h1,
-#inicio .hero-copy > p,
-#inicio .hero-copy > .hero-tagline { margin-left:auto; margin-right:auto; text-align:center; }
-#inicio .hero-copy > .actions { width:100%; justify-content:center; margin-left:auto; margin-right:auto; }
-#inicio .hero-visual { width:100%; margin-left:auto; margin-right:auto; }
-
-.hero-email-note,.contact-email { margin:10px auto; color:var(--muted); font-size:.92rem; text-align:center; } .hero-email-note a,.contact-email a,footer a[href^="mailto:"] { color:var(--gold-light); text-decoration:underline; text-underline-offset:3px; }
-#quienes a[href^="mailto:"] { text-decoration:none; }
-
-.whatsapp-float { position:fixed; right:20px; bottom:88px; z-index:40; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 18px; border:1px solid #c5a15a; border-radius:999px; background:linear-gradient(135deg,#152238 0%,#05080e 100%); color:#f0d28b; font-weight:850; text-decoration:none; box-shadow:0 9px 26px rgba(0,0,0,.42); }
-.whatsapp-float:hover { border-color:#e4c078; background:linear-gradient(135deg,#1d2d47 0%,#080b12 100%); color:#fff; transform:translateY(-1px); }
-.whatsapp-float-icon { display:block; width:27px; height:27px; flex:0 0 27px; object-fit:contain; }
-@media (max-width:620px) { .whatsapp-float { right:14px; bottom:86px; min-height:48px; padding:0 15px; } }
-@media (min-width:621px) and (max-width:1024px) and (orientation:landscape) and (max-height:600px) {
-  footer { padding:18px 0 22px; }
-  .footer-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:14px; align-items:center; }
-  .footer-brand { width:100%; max-width:none; grid-template-columns:minmax(0,52%) minmax(0,1fr); column-gap:6px; }
-  .footer-brand img { width:min(220px,100%); }
-  .footer-copy { width:100%; max-width:none; min-width:0; font-size:.78rem; }
-  .footer-copy .socials { gap:6px; margin-top:8px; }
-  .footer-copy .social-chip { padding:6px 8px; font-size:.72rem; line-height:1.15; }
-}
-@media (orientation:landscape) and (max-height:600px) and (max-width:1024px) {
-  .growth-infographic { padding:0; overflow-x:clip; }
-  .growth-infographic .wrap { width:100%; max-width:none; }
-  .growth-infographic .section-visual.portrait { width:100vw; max-width:none; margin:0; }
-  .growth-infographic .section-visual img { width:100vw; max-width:none; height:auto; border:0; border-radius:0; }
-}
-
-
-/* Nueva sección de packs: integrada visualmente con la identidad WebDesign */
-.packs-section { padding:72px 0; background:linear-gradient(180deg,#080B12 0%,#0c121b 55%,#080B12 100%); border-top:1px solid rgba(197,161,90,.2); border-bottom:1px solid rgba(197,161,90,.2); }
-.packs-section .section-head { margin-bottom:32px; }
-.packs-intro { max-width:820px; margin:0 auto 28px; color:#d6dce4; text-align:center; }
-.pack-common { margin:0 auto 30px; padding:24px; border:1px solid rgba(197,161,90,.32); border-radius:22px; background:linear-gradient(145deg,#111925,#0a1018); }
-.pack-common h3 { margin:0 0 16px; color:var(--gold-light); font-size:1.15rem; text-align:center; }
-.pack-common-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-.pack-common-item { padding:14px; border:1px solid rgba(255,255,255,.09); border-radius:14px; background:rgba(255,255,255,.025); }
-.pack-common-item strong { display:block; margin-bottom:4px; color:#f5e5c1; font-size:.94rem; }
-.pack-common-item p { margin:0; color:#c1c8d1; font-size:.86rem; line-height:1.5; }
-.packs-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; align-items:stretch; }
-.pack-card { position:relative; display:flex; flex-direction:column; padding:23px; border:1px solid rgba(197,161,90,.34); border-radius:21px; background:linear-gradient(155deg,#111925,#0a1018); box-shadow:0 14px 38px rgba(0,0,0,.22); }
-.pack-card.recommended { border:2px solid var(--gold); background:linear-gradient(155deg,#182641 0%,#101a2b 58%,#101722 100%); box-shadow:0 18px 48px rgba(0,0,0,.35),0 0 28px rgba(197,161,90,.14); transform:translateY(-7px); }
-.pack-label { display:inline-flex; align-self:flex-start; margin-bottom:12px; padding:5px 10px; border:1px solid rgba(197,161,90,.42); border-radius:999px; color:var(--gold-light); font-size:.7rem; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
-.pack-card.recommended .pack-label { color:#101722; background:linear-gradient(90deg,#ead5a8,#c5a15a); border-color:#ead5a8; }
-.pack-card h3 { margin:0; color:#fff; font-size:1.28rem; line-height:1.2; }
-.pack-audience { min-height:48px; margin:8px 0 15px; color:#c1c8d1; font-size:.9rem; }
-.pack-price { margin:0 0 15px; padding:12px 13px; border:1px solid rgba(255,255,255,.1); border-radius:13px; color:#fff; background:rgba(0,0,0,.2); }
-.pack-price strong { display:block; color:#f0d28b; font-size:1.15rem; }
-.pack-price span { display:block; color:#c1c8d1; font-size:.78rem; }
-.pack-list-title { margin:0 0 10px; color:var(--gold-light); font-size:.78rem; font-weight:850; letter-spacing:.09em; text-transform:uppercase; }
-.pack-features { display:grid; gap:11px; margin:0; padding:0; list-style:none; }
-.pack-features li { padding-left:15px; position:relative; color:#d8dee7; font-size:.86rem; line-height:1.48; }
-.pack-features li::before { content:""; position:absolute; left:0; top:.52em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
-.pack-features strong { color:#fff; }
-.pack-recap { margin-top:15px; padding-top:13px; border-top:1px solid rgba(255,255,255,.1); color:#bdc6d2; font-size:.81rem; }
-.pack-cta { display:inline-flex; justify-content:center; align-items:center; min-height:43px; margin-top:18px; padding:10px 15px; border:1px solid var(--gold); border-radius:999px; color:#f0d28b; font-weight:850; text-decoration:none; transition:background .2s,color .2s; }
-.pack-cta:hover { background:var(--gold); color:#080B12; }
-.pack-note { max-width:900px; margin:23px auto 0; color:#bfc7d1; text-align:center; font-size:.84rem; }
-@media (max-width:900px) { .packs-grid { grid-template-columns:1fr 1fr; } .pack-card.recommended { transform:none; } .pack-common-grid { grid-template-columns:1fr 1fr; } }
-@media (max-width:620px) { .packs-section { padding:52px 0; } .packs-grid,.pack-common-grid { grid-template-columns:1fr; } .pack-common { padding:18px; } .pack-card { padding:20px; } .pack-audience { min-height:0; } }
-
-
-/* Comparativa completa de los tres packs; centrada y horizontal en escritorio */
-.pack-compare { max-width:1160px; margin:30px auto 42px; padding:22px; border:1px solid rgba(197,161,90,.32); border-radius:22px; background:linear-gradient(145deg,#101722,#090e15); }
-.pack-compare-head { margin-bottom:18px; text-align:center; }
-.pack-compare-head .eyebrow { color:var(--gold-light); }
-.pack-compare-head h3 { margin:5px 0 7px; color:#fff; font-size:clamp(1.45rem,3vw,2rem); }
-.pack-compare-head p { margin:0; color:#c1c8d1; font-size:.92rem; }
-.pack-table-wrap { overflow-x:auto; border:1px solid rgba(197,161,90,.25); border-radius:15px; background:#0b111a; }
-.pack-table { width:100%; min-width:900px; border-collapse:collapse; text-align:left; }
-.pack-table th { padding:14px 16px; color:var(--gold-light); background:#101a29; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; }
-.pack-table th:first-child { width:51%; }
-.pack-table th:nth-child(3),.pack-table td:nth-child(3) { background:rgba(197,161,90,.11); }
-.pack-table th:nth-child(3) { color:#fff0ca; }
-.pack-table td { padding:12px 16px; border-top:1px solid rgba(255,255,255,.08); color:#d8dee7; font-size:.86rem; vertical-align:middle; }
-.pack-table td:first-child strong { display:block; color:#fff; font-size:.9rem; }
-.pack-table td:first-child span { display:block; margin-top:3px; color:#b7c1cf; font-size:.8rem; line-height:1.45; }
-.pack-table td:not(:first-child),.pack-table th:not(:first-child) { min-width:145px; text-align:center; }
-.pack-check { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; color:#09111c; background:linear-gradient(135deg,#ead5a8,#c5a15a); font-weight:950; }
-.pack-no { color:#7e8a99; }
-.pack-details-title { margin:38px 0 20px; color:#fff; text-align:center; font-size:clamp(1.5rem,3vw,2rem); }
-.packs-grid { max-width:1160px; margin-inline:auto; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; }
-.pack-card { height:100%; }
-.pack-card.recommended { transform:translateY(-7px); }
-@media (max-width:900px) { .packs-grid { grid-template-columns:1fr 1fr; } .pack-card.recommended { transform:none; } }
-@media (max-width:620px) { .pack-compare { padding:15px; margin:24px auto 34px; } .pack-table { min-width:760px; } .packs-grid { grid-template-columns:1fr; } }
-
-/* Bloque comercial adelantado: conserva la propuesta de valor, elimina elementos de precio duplicados */
-.value-lead { padding:50px 0 28px; }
-.value-lead-card { max-width:900px; padding:30px 36px; }
-.value-lead-card .pricing-intro { margin-bottom:18px; }
-.value-lead-card .price-perks { margin:18px 0 8px; }
-.value-lead-card .pricing-note { margin-bottom:0; }
-.packs-section { padding-top:24px; }
-.packs-section .section-head { margin-bottom:18px; }
-.packs-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; max-width:1160px; margin:0 auto 26px; }
-.pack-card { height:100%; }
-.pack-card.recommended { transform:translateY(-6px); }
-.pack-compare { margin:0 auto 32px; }
-.packs-next-step { max-width:900px; margin:30px auto 10px; text-align:center; }
-.packs-next-step p { margin:0 auto 16px; color:#c1c8d1; }
-@media (max-width:900px) { .packs-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .pack-card.recommended { transform:none; } }
-@media (max-width:620px) { .value-lead { padding:36px 0 20px; } .value-lead-card { padding:23px 18px; } .packs-grid { grid-template-columns:1fr; } }
-
-    /* Ejemplos compactos: dan contexto visual sin desplazar el contenido de venta. */
-    #muestras { padding-top:34px; padding-bottom:34px; }
-    #muestras .communication-examples { max-width:780px; margin-top:16px; gap:12px; }
-    #muestras .communication-examples img { width:100%; max-height:210px; object-fit:contain; }
-    #muestras .communication-examples figcaption { margin-top:6px; font-size:.76rem; line-height:1.35; }
-    #muestras .original-example img { max-width:100%; max-height:210px; object-fit:contain; }
-    .roi-callout { margin:0 0 16px; padding:16px; border:1px solid rgba(197,161,90,.55); border-radius:15px; background:linear-gradient(145deg,rgba(197,161,90,.16),rgba(23,59,120,.18)); }
-    .roi-callout strong { display:block; color:var(--gold-light); font-size:1.05rem; line-height:1.3; }
-    .roi-callout p { margin:7px 0 0; color:#e2e7ed; font-size:.88rem; line-height:1.5; }
-    /* Tabla comparativa completa dentro del ancho de un móvil vertical; al ampliar, el texto se lee con zoom. */
-    @media (max-width:620px) {
-      #muestras { padding-top:28px; padding-bottom:28px; }
-      #muestras .communication-examples { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-      #muestras .communication-examples img,#muestras .original-example img { max-height:150px; }
-      #muestras .communication-examples figcaption { font-size:.66rem; line-height:1.3; }
-      .pack-compare { padding:7px; margin:20px auto 26px; }
-      .pack-compare-head { margin-bottom:12px; }
-      .pack-compare-head p { font-size:.8rem; }
-      .pack-table-wrap { overflow-x:hidden; }
-      .pack-table { width:100%; min-width:0; table-layout:fixed; }
-      .pack-table th { padding:7px 2px; font-size:.62rem; letter-spacing:0; line-height:1.15; overflow-wrap:anywhere; }
-      .pack-table th:first-child { width:42%; }
-      .pack-table th:not(:first-child) { width:19.33%; min-width:0; }
-      .pack-table td { padding:7px 2px; font-size:.72rem; overflow-wrap:anywhere; }
-      .pack-table td:first-child strong { font-size:.7rem; line-height:1.22; }
-      .pack-table td:first-child span { font-size:.61rem; line-height:1.25; }
-      .pack-table td:not(:first-child),.pack-table th:not(:first-child) { min-width:0; }
-      .pack-table .pack-check,.pack-table .pack-no { font-size:.8rem; }
-    }
-  
-    .roi-callout { max-width:900px; margin:18px auto 26px; padding:18px 20px; border:1px solid rgba(197,161,90,.62); border-radius:17px; background:linear-gradient(145deg,rgba(197,161,90,.17),rgba(23,59,120,.2)); box-shadow:0 12px 32px rgba(0,0,0,.18); }
-    .roi-callout strong { display:block; color:var(--gold-light); font-size:1.12rem; line-height:1.35; }
-    .roi-callout p { margin:8px 0 0; color:#e2e7ed; font-size:.94rem; line-height:1.55; }
-    .packs-heading { margin:22px 0 0; text-align:center; font-size:clamp(1.5rem,3vw,2rem); }
-    @media (max-width:620px) { .roi-callout { padding:15px; } .roi-callout strong { font-size:1rem; } .roi-callout p { font-size:.84rem; } }
-  
-.sample-lightbox { width:80vw; height:80vh; max-width:80vw; max-height:80vh; padding:14px; border:1px solid rgba(197,161,90,.75); border-radius:18px; color:var(--white); background:#080B12; box-shadow:0 25px 90px rgba(0,0,0,.72); }
-.sample-lightbox::backdrop { background:rgba(0,0,0,.84); backdrop-filter:blur(5px); }
-.sample-lightbox-inner { position:relative; display:grid; place-items:center; width:100%; height:100%; }
-.sample-lightbox img { display:block; max-width:100%; max-height:calc(80vh - 58px); width:auto; height:auto; object-fit:contain; border-radius:10px; }
-.sample-lightbox figcaption { position:absolute; left:8px; right:62px; bottom:4px; overflow:hidden; color:#e3e7ed; font-size:.78rem; text-overflow:ellipsis; white-space:nowrap; }
-.sample-lightbox-close { position:absolute; top:0; right:0; z-index:2; display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.35); border-radius:50%; color:white; background:rgba(8,11,18,.92); font-size:1.6rem; cursor:pointer; }
-#muestras .communication-examples img { cursor:zoom-in; }
-#muestras .communication-examples img:focus-visible { outline:3px solid var(--gold-light); outline-offset:3px; }
-@media (max-width:620px) { .sample-lightbox { width:80vw; height:80vh; max-width:80vw; max-height:80vh; padding:8px; } .sample-lightbox img { max-height:calc(80vh - 45px); } .sample-lightbox figcaption { font-size:.68rem; } }
-
-    /* Imágenes integradas al relato: texto y apoyo visual alternados, sin bloques de imágenes consecutivos. */
-    .starter-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:26px; align-items:center; }
-    .starter-visual { width:100%; max-width:560px; margin:0; }
-    .starter-hook { width:100%; }
-    .sample-break-copy { max-width:760px; margin:22px auto; padding:13px 18px; border-left:3px solid var(--gold); border-radius:0 12px 12px 0; color:#d9dfe7; background:rgba(197,161,90,.07); text-align:center; }
-    .sample-examples-secondary { margin-top:0; }
-    #whatsapp-business > .wrap > .section-visual:first-of-type { margin-top:20px; }
-    #whatsapp-business > .wrap > .section-visual:last-of-type { max-width:800px; margin-top:26px; }
-    @media (max-width:980px) { .starter-layout { grid-template-columns:1fr; } .starter-visual { max-width:720px; margin:0 auto; } }
-    @media (max-width:620px) { .sample-break-copy { margin:16px auto; font-size:.9rem; } .sample-examples-secondary { margin-top:0; } }
-
-/* Pulido 23/10/2026: lectura, rejillas y menú flotante */
-main p, .card p, .learning-card p, .hero-copy > p, .pricing-intro, .pricing-note, .starter-hook p, .founder-panel p, .digital-services-callout p { text-align:left !important; text-wrap:pretty; }
-main > section:not(#preguntas) .section-head > p, #inicio .hero-copy > p, .final-cta p { text-align:center !important; }
-.header-reopen-tab { left:auto; right:16px; transform:translate(0,-110%); }
-.header-reopen-tab.is-visible { transform:translate(0,0); }
-@media (min-width:981px) { .benefits > .card.solo-centro { grid-column:2; } }
-img { height:auto; }
-.demo-chatweb { padding:56px 0; background:linear-gradient(145deg,#0b1220,#101a2b); border-top:1px solid rgba(197,161,90,.2); border-bottom:1px solid rgba(197,161,90,.2); }
-.demo-chatweb .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; }
-.demo-chatweb h2 { margin:8px 0 12px; font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.15; }
-.demo-chatweb p { color:var(--muted); margin:0 0 18px; }
-.demo-pasos { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-.demo-pasos li { display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border:1px solid rgba(197,161,90,.3); border-radius:16px; background:rgba(255,255,255,.03); }
-.demo-pasos b { flex:0 0 32px; height:32px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(135deg,#e8cf96,var(--gold)); color:#15130f; }
-@media (max-width:980px) { .demo-chatweb .wrap { grid-template-columns:1fr; } }
-.footer-legal{font-size:.85rem;text-align:center;margin:14px 0 0}.footer-legal a{color:var(--muted)}
-
-.wa-plan{margin:34px 0 0;padding:26px;border:1px solid rgba(197,161,90,.45);border-radius:20px;background:linear-gradient(160deg,#121a26,#0a0f17)}
-.wa-plan-head{text-align:center;max-width:760px;margin:0 auto 18px}.wa-plan-head h3{margin:12px 0 8px;font-size:clamp(1.4rem,3vw,1.9rem)}.wa-plan-head p{color:var(--muted);margin:0}
-.wa-badge{display:inline-block;padding:5px 12px;border:1px solid rgba(197,161,90,.6);border-radius:99px;color:var(--gold-light);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
-.wa-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;margin-bottom:16px}.wa-card,.wa-examples,.wa-calc{padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.02)}
-.wa-card strong,.wa-examples strong,.wa-calc strong{display:block;color:var(--gold-light);margin-bottom:8px}.wa-card ul{margin:0;padding-left:18px;color:#e2e7ed;font-size:.9rem;line-height:1.6}
-.wa-table{width:100%;border-collapse:collapse;font-size:.88rem}.wa-table th,.wa-table td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}.wa-table th{color:var(--gold-light);font-weight:700;font-size:.78rem}
-.wa-small{margin:10px 0 0;color:var(--muted);font-size:.8rem;line-height:1.5}
-.wa-examples,.wa-calc{margin-bottom:16px}.wa-visual{margin:0 auto 18px}.wa-card{margin-bottom:16px}.wa-ex-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.wa-ex-row div{padding:12px;border-radius:12px;background:rgba(197,161,90,.08)}
-.wa-ex-row span{display:block;color:var(--gold-light);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}.wa-ex-row b{display:block;font-size:1.1rem;margin:4px 0}.wa-ex-row em{display:block;font-style:normal;color:#e2e7ed;font-size:.84rem}
-.wa-calc-row{display:flex;flex-wrap:wrap;gap:14px}.wa-calc label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.85rem}
-.wa-calc input,.wa-calc select{min-width:140px;padding:10px 12px;border:1px solid rgba(197,161,90,.5);border-radius:10px;background:#0b111a;color:var(--white);font:inherit;font-size:16px}
-.wa-result{margin:12px 0 0;font-size:1rem;color:#fff}.wa-result b{color:var(--gold-light)}
-@media (max-width:760px){.wa-grid,.wa-ex-row{grid-template-columns:1fr}.wa-plan{padding:18px}.wa-table{font-size:.8rem}.wa-table th,.wa-table td{padding:7px 4px}}
-
-.value-box{margin:34px 0 0}.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.value-col{padding:20px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.02)}
-.value-col strong{display:block;color:var(--gold-light);margin-bottom:10px;font-size:1.05rem}
-.value-col ul{margin:0;padding:0;list-style:none;color:#e2e7ed;font-size:.9rem;line-height:1.5}.value-col li{position:relative;padding-left:22px;margin:0 0 8px}
-.value-col li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
-.value-col.highlight{border-color:rgba(197,161,90,.6);background:linear-gradient(145deg,rgba(197,161,90,.16),rgba(23,59,120,.18))}
-.value-col p{margin:0 0 10px;color:#e2e7ed;font-size:.9rem;line-height:1.5}.value-col a{color:var(--gold-light)}
-.value-big{font-size:1.7rem!important;font-weight:800;color:#fff!important;line-height:1.15!important}
-@media (max-width:760px){.value-grid{grid-template-columns:1fr}}
-@media (min-width:981px) and (hover:hover) and (pointer:fine){.site-header,.site-header.is-hidden{transform:none!important}.header-reopen-tab,.header-reopen-tab.is-visible{display:none!important}}
-.nota-ia{margin:0 0 10px;color:var(--muted);font-size:.78rem;opacity:.8;text-align:right}
-article.card:not(.learning-card):has(> .icon-foto){grid-template-columns:76px minmax(0,1fr)}article.card:not(.learning-card) > .icon-foto{width:76px;height:76px;padding:0;border-radius:16px;border:1px solid rgba(197,161,90,.45);box-shadow:0 6px 18px rgba(0,0,0,.35)}.card .icon-foto img{border-radius:15px}@media (max-width:620px){article.card:not(.learning-card):has(> .icon-foto){grid-template-columns:64px minmax(0,1fr)}article.card:not(.learning-card) > .icon-foto{width:64px;height:64px}}
-article.card:not(.learning-card):has(> .icon){display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:14px;align-items:center;align-content:start}article.card:not(.learning-card) > .icon{grid-column:1!important;grid-row:1!important;margin:0!important;width:58px;height:58px;overflow:hidden}article.card:not(.learning-card):has(> .icon) > h3{grid-column:2;grid-row:1;margin:0!important;text-align:left!important}article.card:not(.learning-card):has(> .icon) > p{grid-column:1/-1;margin-top:12px!important}.card .icon img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px}
-
-</style>
-<meta content="Asistente de IA para pymes y autónomos | WebDesign" name="twitter:title"/><meta content="Asistente de IA para pymes y autónomos: responde por WhatsApp y correo 24/7, organiza citas y prepara presupuestos. Desde Castellón para toda España." name="twitter:description"/><meta property="og:url" content="https://www.ia-webdesing.es/"/>
-<meta property="og:locale" content="es_ES"/>
-<meta property="og:site_name" content="IA WebDesign"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="IA WebDesign · Asistente de IA para pymes y autónomos"/>
-<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213D">
+<title>Creación de páginas web para negocios | IA WebDesign</title>
+<meta name="description" content="Diseñamos páginas web sencillas y claras para negocios: una página o varias, con tu dominio y revisión antes de publicar. Escríbenos y te proponemos tu web.">
 <link rel="canonical" href="https://www.ia-webdesing.es/">
-<link rel="preload" as="image" href="img-02.webp" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IA WebDesign">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Creación de páginas web para negocios | IA WebDesign">
+<meta property="og:description" content="Diseñamos páginas web sencillas y claras para negocios: una página o varias, con tu dominio y revisión antes de publicar.">
+<meta property="og:url" content="https://www.ia-webdesing.es/">
+<meta property="og:image" content="https://www.ia-webdesing.es/og-imagen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IA WebDesign: creación de páginas web para negocios">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creación de páginas web para negocios | IA WebDesign">
+<meta name="twitter:description" content="Diseñamos páginas web sencillas y claras para negocios: una página o varias, con tu dominio y revisión antes de publicar.">
+<meta name="twitter:image" content="https://www.ia-webdesing.es/og-imagen.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icono-ia-180.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "WebDesign", "alternateName": "IA WebDesign", "url": "https://www.ia-webdesing.es/", "logo": "https://www.ia-webdesing.es/logo-ia-webdesign.png", "image": "https://www.ia-webdesing.es/img-02.webp", "description": "Asistente de IA para pymes y autónomos: atención por WhatsApp, Telegram y correo, citas, presupuestos y presencia digital.", "telephone": "+34685758321", "email": "chat@ia-webdesing.es", "address": {"@type": "PostalAddress", "addressLocality": "Castellón de la Plana", "addressRegion": "Comunidad Valenciana", "addressCountry": "ES"}, "areaServed": "ES", "sameAs": ["https://www.instagram.com/ia_webdesing", "https://www.facebook.com/share/19nWuPdr1T/"], "slogan": "¡La tecnología del futuro, trabajando para tu negocio hoy!", "@id": "https://www.ia-webdesing.es/#empresa", "priceRange": "€€", "contactPoint": {"@type": "ContactPoint", "telephone": "+34685758321", "contactType": "customer service", "availableLanguage": ["es"]}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.ia-webdesing.es/#web", "url": "https://www.ia-webdesing.es/", "name": "IA WebDesign", "inLanguage": "es-ES", "publisher": {"@id": "https://www.ia-webdesing.es/#empresa"}}</script>
-<link rel="stylesheet" href="robot.css">
-
-<style id="matrix-blue-background">
-/* Dos planos animados Matrix a ancho completo; patrón SVG compacto externo y reutilizable en caché. */
-html{background:#02040a!important}
-body{position:relative;isolation:isolate;background:#02040a!important;background-image:none!important}
-#matrix-rain-layer{position:fixed;z-index:-1;inset:-35vh -18vw;pointer-events:none;background-image:url("/matrix-blue-pattern.svg?rev=ee8b26c");background-repeat:repeat;background-size:100vw 100vh;opacity:.96;transform-style:preserve-3d;will-change:transform;animation:matrixRainNear 22s linear infinite}
-#matrix-rain-layer::before{content:"";position:absolute;inset:-8vh -8vw;pointer-events:none;background-image:url("/matrix-blue-pattern.svg?rev=ee8b26c");background-repeat:repeat;background-size:146vw 132vh;opacity:.36;transform-origin:50% 35%;transform:perspective(620px) rotateX(25deg) scale(1.24);will-change:transform;animation:matrixRainFar 38s linear infinite}
-@keyframes matrixRainNear{from{transform:perspective(900px) rotateX(9deg) translate3d(0,0,0)}to{transform:perspective(900px) rotateX(9deg) translate3d(0,100vh,0)}}
-@keyframes matrixRainFar{from{transform:perspective(620px) rotateX(25deg) scale(1.24) translate3d(0,0,0)}to{transform:perspective(620px) rotateX(25deg) scale(1.24) translate3d(0,100vh,0)}}
-/* El fondo se ve en todas las secciones, incluida la demo; las tarjetas mantienen contraste propio. */
-body main>section,body main>section.section,body main>section.section.alt,body main>section.starter-section,body main>section.demo-chatweb,body main>section.packs-section,body main>section.final-cta,body main>section.growth-infographic,body footer{background:transparent!important;background-image:none!important}
-#site-header{background:rgba(3,6,13,.91)!important;backdrop-filter:blur(9px)}
-@media(prefers-reduced-motion:reduce){#matrix-rain-layer,#matrix-rain-layer::before{animation-duration:60s}}
+<style>
+:root{
+  --tinta:#14213D;
+  --papel:#F6F1E7;
+  --ocre:#C8791F;
+  --ocre-texto:#8A5212;
+  --linea:#DDD5C3;
+  --apagado:#4B5566;
+  --blanco:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--papel);
+  color:var(--tinta);
+  font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+h1,h2,h3{
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  color:var(--tinta);
+}
+a{color:var(--tinta)}
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:3px solid var(--tinta);
+  outline-offset:3px;
+  border-radius:2px;
+}
+.iw-envoltorio{width:min(1080px,100% - 40px);margin-inline:auto}
+.iw-salto{position:absolute;left:-9999px}
+.iw-salto:focus{left:16px;top:16px;background:var(--blanco);color:var(--tinta);padding:12px 18px;z-index:20;border:2px solid var(--tinta);border-radius:4px}
+.iw-cabecera{
+  background:var(--blanco);
+  border-bottom:1px solid var(--linea);
+}
+.iw-barra{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px 24px;
+  flex-wrap:wrap;
+  padding:14px 0;
+}
+.iw-marca{display:inline-flex;align-items:center;min-height:44px}
+.iw-marca img{display:block;width:180px;height:auto}
+.iw-menu ul{
+  display:flex;
+  gap:8px 22px;
+  flex-wrap:wrap;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.iw-menu a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration:none;
+  color:var(--tinta);
+  font-weight:600;
+  font-size:.95rem;
+}
+.iw-menu a:hover{color:var(--ocre-texto);text-decoration:underline}
+.iw-heroe{padding:clamp(48px,8vw,88px) 0 clamp(44px,7vw,76px)}
+.iw-heroe-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(32px,5vw,56px);
+  align-items:center;
+}
+.iw-ceja{
+  display:inline-block;
+  font-size:.82rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--apagado);
+  border-bottom:2px solid var(--ocre);
+  padding-bottom:4px;
+  margin:0 0 18px;
+}
+h1{
+  font-size:clamp(2.3rem,6vw,4rem);
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:-.02em;
+  margin:0 0 20px;
+}
+.iw-entradilla{
+  font-size:clamp(1.05rem,2.4vw,1.25rem);
+  color:var(--apagado);
+  max-width:52ch;
+  margin:0 0 30px;
+}
+.iw-boton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:12px 26px;
+  background:var(--tinta);
+  color:var(--papel);
+  border:2px solid var(--tinta);
+  border-radius:4px;
+  font:700 1rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  text-decoration:none;
+}
+.iw-boton:hover{background:#0B1730;border-color:#0B1730;color:var(--blanco)}
+.iw-nota{display:block;margin-top:14px;font-size:.9rem;color:var(--apagado)}
+.iw-maqueta{
+  width:100%;
+  max-width:520px;
+  margin-left:auto;
+  background:var(--blanco);
+  border:1px solid var(--linea);
+  border-radius:8px;
+  overflow:hidden;
+}
+.iw-maqueta-barra{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:12px 14px;
+  background:var(--papel);
+  border-bottom:1px solid var(--linea);
+}
+.iw-punto{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--linea);
+  flex:none;
+}
+.iw-punto:first-child{background:var(--ocre)}
+.iw-url{
+  margin-left:10px;
+  flex:1;
+  min-width:0;
+  padding:4px 12px;
+  background:var(--blanco);
+  border:1px solid var(--linea);
+  border-radius:999px;
+  color:var(--apagado);
+  font-size:.78rem;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.iw-maqueta-cuerpo{
+  display:grid;
+  gap:12px;
+  padding:28px 24px 32px;
+}
+.iw-maqueta-titulo{
+  margin:0 0 4px;
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  font-size:1.35rem;
+  line-height:1.2;
+  color:var(--tinta);
+}
+.iw-maqueta-linea{height:8px;border-radius:4px;background:var(--linea)}
+.iw-maqueta-linea--corta{width:78%}
+.iw-maqueta-boton{
+  justify-self:start;
+  margin-top:6px;
+  padding:10px 16px;
+  background:var(--tinta);
+  color:var(--papel);
+  border-radius:4px;
+  font-size:.8rem;
+  font-weight:600;
+}
+.iw-seccion{padding:clamp(44px,7vw,76px) 0}
+.iw-seccion-cabecera{margin:0 0 30px}
+h2{
+  font-size:clamp(1.6rem,4vw,2.3rem);
+  line-height:1.15;
+  letter-spacing:-.01em;
+  margin:0 0 12px;
+}
+.iw-seccion-lead{color:var(--apagado);max-width:60ch;margin:0}
+.iw-lista{border-bottom:1px solid var(--linea)}
+.iw-lista-item{
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr);
+  gap:20px;
+  align-items:start;
+  border-top:1px solid var(--linea);
+  padding:24px 0;
+}
+.iw-lista-num{
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  font-size:1.15rem;
+  line-height:1.4;
+  color:var(--ocre-texto);
+}
+.iw-lista-texto h3{font-size:1.2rem;margin:0 0 8px}
+.iw-lista-texto p{margin:0;color:var(--apagado);max-width:60ch}
+.iw-pasos{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0 clamp(24px,4vw,48px);
+  border-top:1px solid var(--linea);
+  padding-top:28px;
+}
+.iw-paso{padding-right:8px}
+.iw-paso-num{
+  display:block;
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  font-size:clamp(2.4rem,5vw,3.2rem);
+  line-height:1;
+  color:var(--ocre-texto);
+  margin:0 0 12px;
+}
+.iw-paso h3{font-size:1.1rem;margin:0 0 8px}
+.iw-paso p{margin:0;color:var(--apagado)}
+.iw-incluye{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:0 40px;
+  margin:0;
+  padding:0;
+  list-style:none;
+  border-bottom:1px solid var(--linea);
+}
+.iw-incluye-item{
+  position:relative;
+  border-top:1px solid var(--linea);
+  padding:18px 0 18px 20px;
+  color:var(--tinta);
+  font-weight:600;
+}
+.iw-incluye-item::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:27px;
+  width:7px;
+  height:7px;
+  background:var(--ocre);
+}
+.iw-ejemplos{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(18px,3vw,28px);
+}
+.iw-ejemplo{
+  display:flex;
+  flex-direction:column;
+  background:var(--blanco);
+  border:1px solid var(--linea);
+  border-radius:6px;
+  overflow:hidden;
+  text-decoration:none;
+  color:var(--tinta);
+}
+.iw-ejemplo:hover{border-color:var(--tinta)}
+.iw-ejemplo:hover .iw-mas{text-decoration:underline}
+.iw-ejemplo-color{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px;
+  min-height:170px;
+  padding:30px 32px;
+}
+.iw-ejemplo-color--a{background:var(--tinta)}
+.iw-ejemplo-color--b{background:var(--apagado)}
+.iw-mini-titulo{width:55%;height:14px;border-radius:2px;background:rgba(246,241,231,.88)}
+.iw-mini-linea{width:85%;height:7px;border-radius:2px;background:rgba(246,241,231,.42)}
+.iw-mini-linea--corta{width:62%}
+.iw-mini-boton{width:112px;height:22px;margin-top:6px;border-radius:2px;background:var(--ocre)}
+.iw-ejemplo-texto{padding:24px 24px 28px}
+.iw-etiqueta{
+  display:inline-block;
+  font-size:.75rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--apagado);
+  margin:0 0 8px;
+}
+.iw-ejemplo-texto h3{font-size:1.25rem;margin:0 0 8px}
+.iw-ejemplo-texto p{margin:0 0 16px;color:var(--apagado)}
+.iw-mas{font-weight:700;color:var(--ocre-texto)}
+.iw-preguntas{max-width:820px}
+.iw-detalle{
+  border-top:1px solid var(--linea);
+  padding:0;
+  margin:0;
+}
+.iw-detalle:last-of-type{border-bottom:1px solid var(--linea)}
+summary{
+  cursor:pointer;
+  font-weight:600;
+  min-height:44px;
+  padding:18px 0;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ocre-texto);font-weight:700;font-size:1.2rem;line-height:1}
+.iw-detalle[open] summary::after{content:"–"}
+.iw-detalle p{margin:0;padding:0 0 20px;color:var(--apagado);max-width:65ch}
+.iw-contacto-caja{
+  background:var(--tinta);
+  color:var(--papel);
+  border-radius:6px;
+  padding:clamp(36px,6vw,64px) clamp(22px,5vw,56px);
+}
+.iw-contacto-caja h2{color:var(--papel);margin-bottom:10px}
+.iw-contacto-caja p{color:var(--papel);margin:0 0 26px;max-width:52ch}
+.iw-contacto-caja .iw-boton{background:var(--tinta);color:var(--papel);border-color:var(--papel)}
+.iw-contacto-caja .iw-boton:hover{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.iw-contacto-caja a:focus-visible{outline-color:var(--papel)}
+.iw-pie{
+  border-top:1px solid var(--linea);
+  background:var(--blanco);
+  padding:26px 0 34px;
+  font-size:.92rem;
+  color:var(--apagado);
+}
+.iw-pie-enlaces{display:flex;gap:8px 24px;flex-wrap:wrap;margin:0 0 12px}
+.iw-pie-enlaces a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--tinta);
+  font-weight:600;
+  text-decoration:none;
+}
+.iw-pie-enlaces a:hover{text-decoration:underline}
+.iw-copyright{margin:0}
+@media (max-width:760px){
+  .iw-heroe-grid{grid-template-columns:minmax(0,1fr)}
+  .iw-maqueta{margin-inline:auto}
+  .iw-pasos{grid-template-columns:minmax(0,1fr);gap:0}
+  .iw-paso{padding:0}
+  .iw-paso + .iw-paso{border-top:1px solid var(--linea);margin-top:24px;padding-top:24px}
+  .iw-ejemplos{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .iw-marca img{width:150px}
+  .iw-menu ul{gap:4px 16px}
+  .iw-lista-item{grid-template-columns:44px minmax(0,1fr);gap:12px}
+  .iw-ejemplo-color{min-height:150px;padding:24px}
+  .iw-seccion{padding:40px 0}
+}
 </style>
-<style id="uniform-small-card-interactions">
-/* Efecto uniforme y ligero en todas las tarjetas pequeñas, incluidos los 3 pasos de la demo. */
-:root{--small-card-set:#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li}
-:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li){position:relative;isolation:isolate;overflow:hidden;transform-style:preserve-3d;transition:transform .34s ease,box-shadow .34s ease,border-color .28s ease;box-shadow:0 6px 15px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04)}
-:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li)::after{content:"";position:absolute;left:2px;right:2px;top:1px;height:2px;max-width:calc(100% - 4px);border-radius:999px;pointer-events:none;background:linear-gradient(90deg,#ead5a8 0%,#c5a15a 38%,rgba(197,161,90,.46) 72%,rgba(197,161,90,0) 100%);opacity:.88;transition:height .32s ease,opacity .32s ease,filter .32s ease}
-@media(hover:hover) and (pointer:fine){:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):hover,:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):focus-within{transform:perspective(900px) rotateX(1deg) rotateY(-1.25deg) translateY(-3px);border-color:rgba(234,213,168,.78);box-shadow:0 12px 24px rgba(0,0,0,.3),0 0 10px rgba(53,131,246,.08),inset 0 1px rgba(255,255,255,.07)}:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):hover::after,:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):focus-within::after{height:3px;opacity:1;filter:drop-shadow(0 0 3px rgba(234,213,168,.26))}}
-:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):active{transform:perspective(900px) rotateX(.45deg) rotateY(-.6deg) translateY(-1px);transition-duration:.12s}
-@media(prefers-reduced-motion:reduce){:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li),:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li)::after{transition:none!important}:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):hover,:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):active{transform:none!important}}
-</style>
-<style id="hero-title-robot-layout">
-#inicio .hero-title-row{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,34px);width:100%;max-width:1160px;margin:14px auto 18px}
-#inicio .hero-title-row>h1{flex:1 1 auto;max-width:900px;margin:0!important;text-align:center!important}
-#inicio .hero-title-row>.hero-title-robot{--w:clamp(88px,10vw,132px);flex:0 0 var(--w);cursor:pointer}
-@media(max-width:620px){#inicio .hero-title-row{gap:8px;align-items:center;margin:14px auto 18px}#inicio .hero-title-row>h1{font-size:clamp(1.35rem,5vw,1.85rem);line-height:1.08;letter-spacing:-.035em;text-align:center!important}#inicio .hero-title-row>.hero-title-robot{--w:clamp(56px,17vw,70px)}}
-@media(prefers-reduced-motion:reduce){#inicio .hero-title-row>.hero-title-robot{cursor:pointer}}
-</style>
-<style id="api-name-highlight-style">
-#inicio .api-name-highlight{display:inline-block;font-weight:950;letter-spacing:-.045em;background:linear-gradient(105deg,#f4dfaf 0%,#c5a15a 42%,#83d7ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 8px rgba(78,166,255,.2))}
-</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.ia-webdesing.es/#sitio",
+      "url": "https://www.ia-webdesing.es/",
+      "name": "IA WebDesign",
+      "inLanguage": "es",
+      "publisher": {
+        "@id": "https://www.ia-webdesing.es/#organizacion"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.ia-webdesing.es/#organizacion",
+      "name": "IA WebDesign",
+      "legalName": "Blackservice S.A.S.",
+      "email": "info@apibusiness.app",
+      "url": "https://www.ia-webdesing.es/",
+      "description": "Diseñamos páginas web sencillas y claras para negocios, con revisión antes de publicar.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.ia-webdesing.es/logo-ia-webdesign.png",
+        "width": 620,
+        "height": 143
+      },
+      "image": "https://www.ia-webdesing.es/og-imagen.jpg"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.ia-webdesing.es/#servicio",
+      "serviceType": "Creación de páginas web",
+      "provider": {
+        "@id": "https://www.ia-webdesing.es/#organizacion"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ia-webdesing.es/#preguntas",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Necesito saber de tecnología?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nosotros nos encargamos de la parte técnica. Tú solo nos cuentas tu negocio y revisas la propuesta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Veré la web antes de publicarla?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, siempre. Te enseñamos cómo quedaría y no se publica hasta que estés de acuerdo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar mi dominio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Si ya tienes un dominio, lo usamos para tu nueva web."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta mi web?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de cuántas páginas necesites. Te enviamos un presupuesto cerrado por correo antes de empezar, sin compromiso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué necesito para empezar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo contarnos a qué se dedica tu negocio y qué quieres que encuentren tus clientes. Si tienes logotipo y fotos, los usamos; si no, te ayudamos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Quién es el titular?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Blackservice S.A.S."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<div id="matrix-rain-layer" aria-hidden="true"></div>
-<button aria-controls="site-header" aria-expanded="true" aria-label="Abrir el menú de navegación" class="header-reopen-tab" id="header-reopen-tab" type="button"><span aria-hidden="true">☰</span><span>Menú</span><span aria-hidden="true">⌄</span></button>
-<header class="site-header" id="site-header">
-<div class="wrap nav">
-<a aria-label="WebDesign, inicio" class="brand" href="#inicio"><span class="brand-logo brand-vivo" role="img" aria-label="Logo WebDesign"><span class="rv rv-logo" data-pose="derecha" data-figura="frente"></span><img decoding="async" width="516" height="89" alt="" class="brand-texto" src="logo-texto.webp"/></span></a>
-<nav aria-label="Navegación principal" class="nav-links"><a href="#soluciones">Cómo te ayuda</a><a href="#promociones">Agenda y comunicación</a><a href="#visibilidad">Análisis y presencia digital</a><a href="#sectores">Sectores</a><a href="#packs">Planes y packs</a><a href="preguntas-frecuentes.html">Preguntas frecuentes</a><a class="button" href="modo-de-prueba.html" aria-label="Prueba tu demo gratis del asistente de IA">Prueba tu demo gratis</a></nav>
-</div>
+<a class="iw-salto" href="#contenido">Saltar al contenido</a>
+<header class="iw-cabecera">
+  <div class="iw-envoltorio iw-barra">
+    <a class="iw-marca" href="/" aria-label="IA WebDesign, ir al inicio">
+      <img src="logo-ia-webdesign.webp" alt="IA WebDesign" width="620" height="143">
+    </a>
+    <nav class="iw-menu" aria-label="Menú principal">
+      <ul>
+        <li><a href="#que-hacemos">Qué hacemos</a></li>
+        <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+        <li><a href="#que-incluye">Qué incluye</a></li>
+        <li><a href="#ejemplos">Ejemplos</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<main>
-<section class="hero" id="inicio">
-<div class="wrap hero-grid">
-<div class="hero-copy"><div class="eyebrow">De autónomos para autónomos · desde Castellón de la Plana, Comunidad Valenciana, ¡para toda España y el mundo!</div><div class="hero-title-row"><h1>Soy <span class="api-name-highlight">Api!</span> una IA que aprende de ti, organiza, resume, prepara presupuestos y te ayuda con todo lo que necesitas para tu empresa.</h1><span class="rv hero-title-robot" data-pose="derecha" data-modo="saluda" data-figura="frente" data-frase="¡Hola! Soy Api Bussines."></span></div><p>Aprende de tus servicios y tu forma de atender. Responde por WhatsApp, Telegram y correo a cualquier hora; además, organiza la agenda, prepara presupuestos y consulta el inventario conectado. Mientras la IA atiende los mensajes, tú puedes centrarte en tus clientes o descansar.</p><p class="hero-handoff-note"><strong>Cuando hace falta, te pasa el relevo a la persona encargada.</strong> Las reclamaciones, las consultas con información insuficiente y los casos especiales se derivan a una persona. Acordamos contigo quién las atiende y cómo.</p><span class="hero-tagline">La tecnología del futuro, trabajando para tu negocio hoy.</span><figure class="hero-visual"><div class="hero-image-wrap"><img decoding="async" width="2048" height="1152" alt="Creatividad de WebDesign: un asistente de IA ayuda a atraer y atender clientes en WhatsApp con respuestas rápidas." class="hero-image" fetchpriority="high" src="img-02.webp"/><a class="hero-wa-btn" href="https://wa.me/34685758321?text=INFO" target="_blank" rel="noopener noreferrer" aria-label="Mira cómo funciona en WhatsApp: escríbenos INFO"></a></div><figcaption class="hero-image-note">Una muestra visual de cómo puede ser la atención de tu negocio.</figcaption></figure></div>
-</div>
-</section>
 
+<main id="contenido">
+  <section class="iw-heroe">
+    <div class="iw-envoltorio iw-heroe-grid">
+      <div class="iw-heroe-texto">
+        <p class="iw-ceja">Páginas web para negocios</p>
+        <h1>Tu página web, sencilla y lista para recibir clientes</h1>
+        <p class="iw-entradilla">Creamos webs claras para negocios: fáciles de leer, fáciles de usar y pensadas para que quien te busca encuentre lo que ofreces y sepa cómo contactarte.</p>
+        <a class="iw-boton" href="mailto:info@apibusiness.app?subject=Pedir%20presupuesto%20web">Pedir presupuesto</a>
+        <span class="iw-nota">Escríbenos y te contestamos por correo.</span>
+      </div>
+      <div class="iw-maqueta" aria-hidden="true">
+        <div class="iw-maqueta-barra">
+          <span class="iw-punto"></span>
+          <span class="iw-punto"></span>
+          <span class="iw-punto"></span>
+          <span class="iw-url">tunegocio.es</span>
+        </div>
+        <div class="iw-maqueta-cuerpo">
+          <p class="iw-maqueta-titulo">Tu negocio, más cerca</p>
+          <span class="iw-maqueta-linea"></span>
+          <span class="iw-maqueta-linea iw-maqueta-linea--corta"></span>
+          <span class="iw-maqueta-boton">Pedir presupuesto</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="demo-chatweb" id="prueba-chatweb" aria-label="Prueba tu demo gratis con tu negocio"><div class="wrap"><div><div class="eyebrow">Pruébalo gratis, sin registro</div><h2>Mira en un minuto cómo atendería la IA a tus clientes.</h2><p>Escribe el nombre de tu empresa y tu web o redes. La IA lee tus productos, servicios y precios públicos y responde como lo haría tu propio asistente. Hasta 10 preguntas, sin usuario ni contraseña.</p><div class="rv-fila"><span class="rv" data-pose="derecha" data-frase="Escribe tu negocio y mira lo que sé hacer" data-destino="#prueba-chatweb a.button" data-objetivos="#prueba-chatweb a.button"></span><a class="button" href="modo-de-prueba.html">Probar con mi negocio</a></div></div><ol class="demo-pasos"><li><b>1</b><span>Indica tu empresa y tu web o redes sociales.</span></li><li><b>2</b><span>Elige tu negocio entre los resultados.</span></li><li><b>3</b><span>Pregunta como un cliente: precios, horarios, una cita o un presupuesto.</span></li></ol></div></section>
+  <section class="iw-seccion" id="que-hacemos">
+    <div class="iw-envoltorio">
+      <div class="iw-seccion-cabecera">
+        <h2>Qué hacemos</h2>
+        <p class="iw-seccion-lead">Elige lo que mejor encaja con tu negocio. Te ayudamos a decidirlo sin complicaciones.</p>
+      </div>
+      <div class="iw-lista">
+        <article class="iw-lista-item">
+          <span class="iw-lista-num" aria-hidden="true">01</span>
+          <div class="iw-lista-texto">
+            <h3>Web de una página</h3>
+            <p>Todo tu negocio en una sola página clara: quién eres, qué ofreces y cómo pueden contactarte.</p>
+          </div>
+        </article>
+        <article class="iw-lista-item">
+          <span class="iw-lista-num" aria-hidden="true">02</span>
+          <div class="iw-lista-texto">
+            <h3>Web de varias páginas</h3>
+            <p>Una página para cada servicio, con inicio, secciones propias y un contacto bien visible.</p>
+          </div>
+        </article>
+        <article class="iw-lista-item">
+          <span class="iw-lista-num" aria-hidden="true">03</span>
+          <div class="iw-lista-texto">
+            <h3>Mejora de tu web actual</h3>
+            <p>Revisamos la web que ya tienes, la ordenamos y la dejamos más clara y fácil de usar.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section class="section alt" id="soluciones"><div class="wrap"><div class="section-head"><div class="eyebrow">Una IA especializada que aprende contigo</div><h2>Tu IA atiende, organiza y prepara presupuestos por ti.</h2><p>La adaptamos a tu empresa y va aprendiendo a medida que le das información sobre tus servicios, tarifas, procesos y forma de atender. Atiende también fuera del horario habitual, de noche, los domingos y festivos, para que tus clientes reciban respuesta mientras tú atiendes a alguien o descansas.</p></div><p class="nota-ia">Fotos ilustrativas creadas con IA.</p><div class="benefits"><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-01.webp" data-grande="tarjeta-01-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Respuestas 24/7, también fuera de horario</h3><p>Atiende por WhatsApp, Telegram y tu correo de forma natural, con el mismo tono que usas con tus clientes: atención personalizada sin perderte de nada.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-02.webp" data-grande="tarjeta-02-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Agenda y recordatorios</h3><p>Organiza citas, cambios y avisos; ayuda a recordar la cita de mañana y a ofrecer los huecos que se liberan.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-03.webp" data-grande="tarjeta-03-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Presupuestos sin rehacerlos a mano</h3><p>Recoge los datos y prepara presupuestos con las tarifas acordadas para que puedas centrarte en atender al cliente.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-04.webp" data-grande="tarjeta-04-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Cobro y seguimiento de facturas</h3><p>Ayuda a recordar facturas pendientes, dar seguimiento a los pagos y registrar el estado del cobro en las herramientas acordadas. La emisión se realiza desde el sistema de facturación del negocio.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-05.webp" data-grande="tarjeta-05-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Consulta de stock e inventario</h3><p>Responde sobre existencias y ayuda a detectar productos con poco stock cuando se conecta con los datos de tu inventario.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-06.webp" data-grande="tarjeta-06-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Resúmenes a tu medida</h3><p>Recibe a diario o con la frecuencia acordada un resumen de citas, correos, mensajes, presupuestos y tareas pendientes, según las herramientas conectadas.</p></article><article class="card solo-centro"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-07.webp" data-grande="tarjeta-07-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Cuando hace falta, te pasa la consulta</h3><p>Si llega una reclamación, falta información, es un caso especial o el audio no se entiende, no improvisa: deriva la consulta a una persona designada, según el proceso acordado con el negocio.</p></article><article class="card learning-card"><span class="rv" data-pose="derecha" data-modo="aprende" data-frase="¡Cada dato tuyo me hace mejor!" data-figura="frente"></span><div class="learning-copy"><h3>Aprendizaje progresivo, con tu conocimiento</h3><p>Cada vez que compartes información correcta y actualizada, la IA amplía su conocimiento del negocio para responder mejor sobre tus productos, servicios y procesos.</p></div></article></div><figure class="section-visual portrait"><img width="1280" height="1904" alt="Funciones de una IA especializada: atención, información útil, presupuestos, citas, recordatorios, audios y atención multilingüe" decoding="async" loading="lazy" src="img-03.webp"/><figcaption>Tu asistente se configura contigo y evoluciona a medida que le enseñas cómo funciona tu negocio.</figcaption></figure></div></section><section class="section alt" id="whatsapp-business"><div class="wrap"><div class="section-head"><div class="eyebrow">Tu negocio, en el WhatsApp que ya conocen</div><h2>Convierte WhatsApp en tu vitrina virtual.</h2><p>El catálogo de WhatsApp muestra productos y servicios de forma clara y facilita que cada consulta avance hacia una compra o reserva.</p></div><figure class="section-visual"><img width="1904" height="1280" alt="Comparativa visual del cansancio de responder repetidamente en WhatsApp y una atención más organizada" decoding="async" loading="lazy" src="img-04.webp"/><figcaption>Menos interrupciones para que puedas atender a las personas que tienes delante.</figcaption></figure><p class="nota-ia">Fotos ilustrativas creadas con IA.</p><div class="benefits"><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-08.webp" data-grande="tarjeta-08-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Catálogo de productos y servicios</h3><p>Presenta tu oferta, precios e imágenes en una vitrina virtual dentro de WhatsApp, pensada para un pequeño negocio o para quien trabaja desde casa.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-09.webp" data-grande="tarjeta-09-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Respuestas con el mismo tono que usas con tus clientes</h3><p>La IA aprende cómo te comunicas con ellos, resuelve sus dudas y puede compartir precios e imágenes de tu catálogo.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-10.webp" data-grande="tarjeta-10-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Conversaciones organizadas</h3><p>Mantén a la vista nuevas consultas y seguimientos, sin perder el trato personal.</p></article></div><figure class="section-visual"><img width="1904" height="1280" alt="Funciones de WhatsApp Business para mostrar un catálogo de servicios, responder con IA, organizar conversaciones y resumir audios" decoding="async" loading="lazy" src="img-05.webp"/><figcaption>Un canal familiar para mostrar lo que ofreces y atender con la personalidad de tu negocio.</figcaption></figure></div></section><section aria-label="Acompañamiento para negocios que empiezan" class="starter-section"><div class="wrap"><div class="starter-layout"><figure class="section-visual starter-visual"><figcaption>Vitrina virtual y una IA a medida para el autónomo que trabaja desde casa.</figcaption><img width="1024" height="683" alt="Autónoma que organiza desde casa la atención de su pequeño negocio por WhatsApp" decoding="async" loading="lazy" src="img-16.webp"/></figure><aside class="starter-hook"><div class="eyebrow">Apoyo al emprendedor y al pequeño autónomo</div><h2>Tu catálogo de WhatsApp: una vitrina virtual para tu negocio desde casa.</h2><p>Ayudamos a quienes trabajan desde casa a mostrar y ofrecer sus productos o servicios en WhatsApp, como en un escaparate, para que sus clientes puedan descubrirlos y contactarles fácilmente.</p></aside></div></div></section><section class="section" id="promociones"><div class="wrap"><div class="section-head"><div class="eyebrow">Agenda y nuevas oportunidades</div><h2>¿Tienes nuevas fechas, huecos libres o una promoción puntual?</h2><p>La agenda se configura con las reglas de tu negocio para coordinar citas, cambios y avisos. Los anticipos y avisos a interesados se habilitan según las herramientas y el alcance acordado.</p><figure class="section-visual promo-visual"><img width="1792" height="1344" alt="Peluquera en su salón mirando el móvil mientras su asistente de IA avisa a una clienta de un hueco libre a las 17:00 y confirma la reserva (imagen ilustrativa creada con IA)." decoding="async" loading="lazy" src="img-06.webp"/><figcaption>La agenda se adapta a las reglas y al funcionamiento de cada negocio. Imagen ilustrativa creada con IA.</figcaption></figure></div><h3 class="section-subtitle">Tu agenda y comunicación, mejor aprovechadas</h3><p class="nota-ia">Fotos ilustrativas creadas con IA.</p><div class="benefits promo-benefits"><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-11.webp" data-grande="tarjeta-11-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Recordatorios</h3><p>Recuerdan la cita en el momento oportuno y ayudan a que tus clientes la tengan presente.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-12.webp" data-grande="tarjeta-12-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Cambios y cancelaciones</h3><p>Gestiona cambios y cancelaciones para que puedas reorganizar tu agenda con más facilidad.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-13.webp" data-grande="tarjeta-13-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Huecos disponibles</h3><p>Cuando se libera una cita, avisa a clientes interesados y te ayuda a aprovechar ese hueco.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-14.webp" data-grande="tarjeta-14-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Campañas y lanzamientos en un solo comando</h3><p>Con un solo comando, cuéntale a la IA tu promoción o lanzamiento. Te ayuda a ordenar la idea, preparar el mensaje y comunicarlo de una vez a tus clientes interesados, siguiendo las normas de comunicación de tu empresa.</p></article></div><div class="agenda-visual-spacer" aria-hidden="true"></div><figure class="section-visual agenda-banner rv-pegado"><span class="rv rv-esquina arriba-dcha" data-pose="abajo" data-frase="Aviso a quien le interesa y lleno tus huecos" data-objetivos=".agenda-banner > img"></span><img width="1024" height="576" alt="Banner de WebDesign sobre avisar a clientes interesados para ayudar a llenar los huecos libres de la agenda; suscripción desde 45 euros al mes." decoding="async" loading="lazy" src="img-07.webp"/><figcaption>Aviso a clientes interesados cuando se libera una cita.</figcaption></figure></div></section><section class="section alt" id="visibilidad">
-<div class="wrap">
-<div class="section-head"><div class="eyebrow">Análisis, marketing y visibilidad</div><h2>Escucha, mejora y vuelve a conectar con tus clientes.</h2><p>Convierte las opiniones de tus clientes y la presencia digital de tu negocio en ideas prácticas para mejorar la atención y tu visibilidad.</p></div>
-<p class="nota-ia">Fotos ilustrativas creadas con IA.</p><div class="benefits"><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-15.webp" data-grande="tarjeta-15-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Vuelve a conectar con tus clientes</h3><p>Detecta qué valoran tus clientes y qué dudas se repiten para ayudarte a preparar seguimientos y campañas que vuelvan a abrir la conversación.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-16.webp" data-grande="tarjeta-16-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>Analiza tu web, tus redes y la competencia</h3><p>Revisa tu web, tus redes sociales y la presencia pública de otros negocios del sector para señalar oportunidades de mejora.</p></article><article class="card"><span aria-hidden="true" class="icon icon-foto"><img src="tarjeta-17.webp" data-grande="tarjeta-17-g.webp" alt="" width="88" height="88" loading="lazy" decoding="async"></span><h3>SEO y SEM, en palabras sencillas</h3><p>SEO: mejoras en tu web para ayudar a que aparezca en los resultados orgánicos de búsqueda de Google y otros buscadores. SEM: campañas de anuncios de pago que muestran tu negocio a personas que buscan servicios como los tuyos.</p></article></div>
-<figure class="section-visual portrait"><img width="1344" height="1792" alt="Diagrama del recorrido SEO/SEM desde Google hasta el contacto por WhatsApp" decoding="async" loading="lazy" src="img-08.webp"/><figcaption>Mejoras de visibilidad y llamadas a la acción para facilitar el contacto desde Google, Instagram y WhatsApp.</figcaption></figure>
+  <section class="iw-seccion" id="como-trabajamos">
+    <div class="iw-envoltorio">
+      <div class="iw-seccion-cabecera">
+        <h2>Cómo trabajamos</h2>
+        <p class="iw-seccion-lead">Un proceso sencillo, sin pasos que no necesites.</p>
+      </div>
+      <div class="iw-pasos">
+        <article class="iw-paso">
+          <span class="iw-paso-num" aria-hidden="true">01</span>
+          <h3>Nos cuentas tu negocio</h3>
+          <p>Qué haces, a quién atiendes y qué quieres que encuentre quien visite tu web.</p>
+        </article>
+        <article class="iw-paso">
+          <span class="iw-paso-num" aria-hidden="true">02</span>
+          <h3>Te enseñamos cómo quedaría</h3>
+          <p>Preparamos una propuesta y la revisas antes de publicar. Cambiamos lo que haga falta.</p>
+        </article>
+        <article class="iw-paso">
+          <span class="iw-paso-num" aria-hidden="true">03</span>
+          <h3>La publicamos</h3>
+          <p>Cuando todo está como quieres, la web sale online con tu dominio y tu correo de contacto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
- <div class="digital-services-callout"><h3>Más apoyo para tu presencia digital</h3><p>Además del asesoramiento SEO/SEM, si lo necesitas podemos crear la página web de tu negocio y gestionar tus perfiles sociales. Adaptamos el alcance y el presupuesto a lo que necesites. La gestión de redes no incluye creación de contenido.</p></div></div></section><section class="section alt" id="sectores">
-<div class="wrap">
-<div class="section-head"><div class="eyebrow">Sectores</div><div class="rv-centro"><span class="rv" data-pose="derecha" data-modo="piensa" data-frase="¿Cuál es tu sector? Ya lo estoy pensando" data-figura="frente"></span></div><h2>Un asistente que habla el idioma de tu sector.</h2><p>Estética y peluquería, talleres, transporte, restaurantes, comercios y más: cada asistente se adapta a cómo trabaja tu negocio.</p></div>
-<div class="pain-grid"><article class="pain-point"><span>Estética y peluquería</span><h3>Más tiempo de calidad para tus clientes.</h3><p>Organiza las citas y apoya la captación y el seguimiento de clientes para que puedas centrarte en atenderles.</p></article><article class="pain-point"><span>Talleres y empresas de transporte</span><h3>De la consulta al presupuesto, con menos pasos.</h3><p>Con tus servicios, tarifas e inventario como referencia, la IA recoge los datos necesarios y prepara presupuestos según las reglas de tu negocio, ayudándote a agilizar la venta.</p></article><article class="pain-point"><span>Microempresas y pymes</span><h3>Más apoyo en las tareas de cada día.</h3><p>Los packs reúnen funciones adicionales —como inventario, seguimiento del estado de pedidos y conexión con programas de gestión compatibles— para ayudarte a organizar y gestionar el trabajo, según las necesidades de tu empresa.</p></article></div>
-<figure class="section-visual"><img width="1024" height="683" alt="Centro de estética y masajes con una comparación visual de la organización de consultas por WhatsApp" decoding="async" loading="lazy" src="img-09.webp"/><figcaption>Creatividad para estética y masajes sobre organización de consultas y atención por WhatsApp.</figcaption></figure>
-<div class="sector-tier"><h3>Especialmente recomendado</h3><div class="sectors"><div class="sector">Centros de estética</div><div class="sector">Peluquerías y barberías</div><div class="sector">Tratamientos y terapias</div><div class="sector">Farmacias</div><div class="sector">Talleres mecánicos</div></div></div>
-<div class="sector-tier"><h3>Somos tan versátiles que trabajamos también con:</h3><div class="sectors"><div class="sector">Restaurantes y cafeterías</div><div class="sector">Agencias de viajes</div><div class="sector">Librerías</div><div class="sector">Empresas de transporte</div><div class="sector">Otros servicios</div></div></div>
-<figure class="section-visual portrait"><img width="1344" height="1792" alt="Sectores a los que WebDesign adapta su automatización de WhatsApp, desde estética y talleres hasta transporte y viajes" decoding="async" loading="lazy" src="img-10.webp"/><figcaption>Ejemplos de sectores donde se puede adaptar la automatización de WhatsApp.</figcaption></figure>
-<p class="center-note">Desde Castellón de la Plana, Comunidad Valenciana, trabajamos con pymes y autónomos de toda España.</p>
-<article class="case-study"><div class="eyebrow">Ejemplo de un proyecto real</div><h3>Castelló Connect Transfer: atención adaptada al transporte</h3><p>Castelló Connect Transfer es un ejemplo real de cómo un asistente especializado puede ayudar a organizar la atención de una empresa de transporte:</p><ul><li>Presupuestos de traslado adaptados al trayecto.</li><li>Reservas organizadas y seguimiento de consultas.</li><li>Orientación sobre el vehículo según pasajeros y equipaje.</li><li>Información útil sobre otros servicios de transporte.</li></ul><p class="case-study-note">Un ejemplo real de cómo un asistente especializado acompaña a un negocio de transporte.</p></article>
-</div>
-</section><section class="section alt" id="muestras"><div class="wrap"><div class="section-head"><div class="eyebrow">Ejemplos reales e ilustrativos</div><h2>Mira cómo puede trabajar tu IA especializada.</h2><p>Toca cualquier ejemplo para verlo ampliado.</p></div><div class="rv-centro"><span class="rv" data-pose="abajo" data-frase="Así les llega a tus clientes" data-objetivos="#muestras .communication-examples figure"></span></div><div class="communication-examples"><figure class="original-example"><img decoding="async" loading="lazy" width="1080" height="1480" alt="Ejemplo de ficha de confirmación de un servicio de transporte en Castellón, de Castelló Connect Transfer" src="img-11.webp"/><figcaption>Ejemplo real de una ficha de Castelló Connect Transfer. La ruta, fecha e importe son de una muestra pasada, no una oferta ni tarifa vigente.</figcaption></figure><figure class="section-visual portrait"><img width="1120" height="2240" alt="Ejemplo de confirmación de servicio de automatización de WhatsApp de WebDesign con precios vigentes" decoding="async" loading="lazy" src="img-12.webp"/><figcaption>Ejemplo visual de confirmación: configuración inicial desde 298 € y suscripción desde 45 €/mes.</figcaption></figure></div><p class="sample-break-copy">La misma idea en cada caso: respuestas claras para tus clientes y menos tareas repetidas para ti. Los siguientes ejemplos son ilustrativos y sus precios no son tarifas reales.</p><div class="communication-examples sample-examples-secondary"><figure class="section-visual portrait"><img width="1120" height="2240" alt="Ejemplo ilustrativo de presupuesto para taller mecánico en una conversación de WhatsApp con fondo claro." decoding="async" loading="lazy" src="img-13.webp"/><figcaption>Ejemplo ilustrativo de presupuesto para taller; los precios y condiciones son de muestra.</figcaption></figure><figure class="section-visual portrait"><img width="1152" height="1550" alt="Confirmación ilustrativa de cita para un centro de estética, presentada como una captura móvil de WhatsApp con tonos rosas suaves." decoding="async" loading="lazy" src="img-14.webp"/><figcaption>Ejemplo ilustrativo de confirmación de cita para un centro de estética en WhatsApp.</figcaption></figure></div></div></section><section class="section" id="como-trabajamos">
-<div class="wrap">
-<div class="section-head"><div class="eyebrow">Un proceso contigo</div><h2>Empezar es más sencillo de lo que parece.</h2><p>Te acompañamos desde la primera conversación hasta que el asistente encaja con el día a día de tu negocio.</p></div>
-<div class="steps"><article class="step"><h3>1. Conocemos tu negocio</h3><p>Conocemos tus servicios, tu forma de atender y lo que quieres mejorar.</p></article><article class="step"><h3>2. Diseñamos y configuramos tu asistente</h3><p>Preparamos respuestas, funciones y una atención con la personalidad de tu negocio.</p></article><article class="step"><h3>3. Empiezas con acompañamiento</h3><p>Probamos la solución contigo y te acompañamos con soporte y mejoras continuas.</p></article></div>
-<figure class="section-visual"><img width="1904" height="1280" alt="Proceso WebDesign en tres pasos: conocer el negocio, configurar y probar, y acompañar" decoding="async" loading="lazy" src="img-15.webp"/><figcaption>Un proceso cercano para crear un asistente a la medida de tu negocio.</figcaption></figure><div class="rv-centro"><span class="rv" data-pose="derecha" data-modo="saluda" data-frase="¡Hola! Tres pasos y tu IA trabaja por ti" data-figura="frente"></span></div>
-</div>
-</section>
-<section class="section" id="quienes">
-<div class="wrap founder-panel">
-<div class="founder-mark"><img decoding="async" loading="lazy" width="620" height="143" alt="Logo WebDesign" src="logo-ia-webdesign.webp"/></div>
-<div class="founder-copy"><div class="eyebrow">Una marca creada por autónomos</div><h2>De autónomos para autónomos, pequeños negocios y pymes.</h2><p>WebDesign acompaña a autónomos y pequeños equipos de 1 a 10 personas desde Castellón de la Plana, Comunidad Valenciana, a toda España. Creamos asistentes especializados que reflejan la personalidad de tu negocio y cuidan la relación con tus clientes.</p><div class="socials"><a class="social-chip" href="https://wa.me/34685758321?text=INFO">WhatsApp · +34 685 75 83 21</a><a class="social-chip" href="mailto:chat@ia-webdesing.es" title="Escríbenos por correo">chat@ia-webdesing.es</a><a class="social-chip" href="https://www.instagram.com/ia_webdesing?exln=Z3VsYjVma2drYmxr&amp;utm_source=qr" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-chip" href="https://www.facebook.com/share/19nWuPdr1T/?mibextid=wwXIfr" rel="noopener noreferrer" target="_blank">Facebook</a></div></div>
-</div>
-</section><section aria-label="Opciones para acompañar el crecimiento de tu negocio" class="section growth-infographic"><div class="wrap"><figure class="section-visual portrait"><img alt="Infografía WebDesign: tres caminos para acompañar el crecimiento de un negocio: seguir trabajando a solas, contratar apoyo o automatizar con IA." decoding="async" height="3840" loading="lazy" src="webdesign_growth_paths.webp" width="2170"/></figure></div></section><section class="packs-section" id="packs">
-<div class="wrap">
-<div class="section-head">
-<div class="eyebrow">Más oportunidades. Más tiempo para ti.</div>
-<h2>Una IA que se paga sola con todo lo que hace por tu negocio.</h2>
-<p>Responde a tus clientes también fuera de horario, ayuda a mantener la agenda activa, prepara presupuestos y campañas, recuerda las citas y se ocupa de tareas repetitivas. Así no pierdes oportunidades por tardar en contestar y recuperas tiempo para atender y hacer crecer tu negocio.</p>
-</div><div class="roi-callout roi-lead"><strong>El valor está en el conjunto, cada día.</strong><p>Una cita que no se pierde, un nuevo cliente que recibe respuesta, un hueco de agenda que vuelves a ofrecer y horas que ya no dedicas a repetir tareas: todo suma. Un no-show puede costar de media 35–50 €, y una hora de trabajo autónomo vale al menos 45 €; son ejemplos del valor que la IA ayuda a proteger y recuperar, no una tarea extra que tengas que perseguir para justificar la cuota.</p></div><div class="rv-centro"><span class="rv" data-pose="derecha" data-modo="cuenta" data-frase="Hago cuentas: se paga sola" data-figura="frente"></span></div><h2 class="packs-heading">Elige el pack que encaja contigo.</h2><p class="packs-intro">Una misma base de atención, con herramientas que se amplían según las necesidades del negocio. Negocio, recomendado para cuidar las citas y aprovechar mejor la agenda.</p><div class="packs-grid">
-<article class="pack-card">
-<span class="pack-label">Para empezar</span>
-<h3>Autónomo</h3>
-<p class="pack-audience">Para autónomos que trabajan solos o llevan su negocio desde casa.</p>
-<p class="pack-price"><strong>Desde 298 € de configuración · desde 45 €/mes</strong><span>Suscripción: soporte cercano, ajustes continuos, informes de actividad, asesoramiento SEO/SEM y mejoras para acompañar la evolución del negocio.</span></p>
-<p class="pack-list-title">Incluye la base común y</p>
-<ul class="pack-features">
-<li><strong>Catálogo de WhatsApp Business:</strong> presenta lo que vendes o los servicios que ofreces.</li>
-<li><strong>Solicitudes y presupuestos:</strong> deja ordenadas las consultas para que no se pierdan.</li>
-<li><strong>Audios y varios idiomas:</strong> facilita atender a clientes que escriben con voz o en otra lengua.</li>
-<li><strong>Resúmenes a tu medida:</strong> recibe a diario o con la frecuencia acordada un resumen de citas, correos, presupuestos, mensajes y tareas pendientes, según las herramientas que se conecten.</li>
-<li><strong>Enlace de pago:</strong> comparte con tu cliente un enlace al método de pago configurado.</li>
-<li><strong>Apoyo cercano:</strong> acompañamiento para adaptar la atención a tu negocio.</li>
-</ul>
-<a class="pack-cta" href="https://wa.me/34685758321?text=INFO">Consultar Autónomo</a>
-</article>
-<article class="pack-card recommended">
-<span class="pack-label">Recomendado · se paga solo</span>
-<h3>Negocio</h3>
-<p class="pack-audience">Para centros de hasta 3 personas que atienden mientras trabajan.</p>
-<p class="pack-price"><strong>Desde 498 € de configuración · desde 75 €/mes</strong><span>Suscripción: soporte, ajustes continuos, informes de actividad, asesoramiento SEO/SEM y mejoras para mantener el asistente adaptado al negocio.</span></p>
-<p class="pack-list-title">Todo lo de Autónomo, más</p>
-<ul class="pack-features">
-<li><strong>Agenda conectada:</strong> ayuda a organizar citas, cambios y cancelaciones.</li>
-<li><strong>Recordatorios:</strong> avisa a los clientes de sus citas para ayudarles a tenerlas presentes.</li>
-<li><strong>Depósito o fianza:</strong> opción de solicitar un anticipo para reservar.</li>
-<li><strong>Huecos y promociones:</strong> avisa a clientes interesados que hayan aceptado recibir comunicaciones.</li>
-<li><strong>Booksy, Fresha o Treatwell:</strong> revisamos si la plataforma que usas se puede conectar.</li>
-<li><strong>CRM ligero:</strong> una ficha sencilla para recordar visitas, servicios y próximos seguimientos.</li>
-<li><strong>Publicaciones en grupos:</strong> programa avisos en grupos de WhatsApp definidos y autorizados.</li>
-</ul>
-<p class="pack-recap">Ayuda a que las citas y el seguimiento no dependan de tener el móvil en la mano.</p>
-<a class="pack-cta" href="https://wa.me/34685758321?text=INFO">Consultar Negocio</a>
-</article>
-<article class="pack-card">
-<span class="pack-label">Para crecer con orden</span>
-<h3>Pyme</h3>
-<p class="pack-audience">Para pymes de hasta 10 personas con más consultas, servicios o procesos.</p>
-<p class="pack-price"><strong>Desde 798 € de configuración · desde 149 €/mes</strong><span>Suscripción: soporte prioritario, ajustes continuos, informes de actividad y análisis mensual de reseñas y competencia. El alcance final se ajusta al equipo, las funciones y las conexiones.</span></p>
-<p class="pack-list-title">Todo lo de Negocio, más</p>
-<ul class="pack-features">
-<li><strong>Bandeja compartida:</strong> el equipo puede repartir consultas y saber quién las atiende.</li>
-<li><strong>Conexión con programas de gestión:</strong> valoramos Holded, Odoo, HubSpot, Sage u otras herramientas.</li>
-<li><strong>Presupuesto y seguimiento:</strong> ayuda a pasar solicitudes aceptadas al proceso comercial acordado.</li>
-<li><strong>Estado de pedidos o servicios:</strong> informa al cliente usando los datos disponibles del negocio.</li>
-<li><strong>Panel de actividad:</strong> permite revisar consultas, tiempos de respuesta y resultados acordados.</li>
-<li><strong>Permisos y comunicaciones:</strong> ayuda a llevar un registro de autorizaciones y bajas.</li>
-<li><strong>Apoyo prioritario:</strong> seguimiento y análisis periódico según el alcance contratado.</li>
-</ul>
-<a class="pack-cta" href="https://wa.me/34685758321?text=INFO">Valorar Pyme</a>
-</article>
-</div>
-<div class="wa-plan" id="mensajes-whatsapp">
-<figure class="section-visual portrait wa-visual"><img width="1344" height="1792" alt="Profesional de un salón de estética consultando WhatsApp en el móvil (imagen ilustrativa creada con IA). WhatsApp oficial incluido en la suscripción: Autónomo 1.000 mensajes al mes incluidos (ejemplo: 12 chats al día, unos 720 mensajes), Negocio 2.000 (30 chats al día, unos 1.800) y Pyme 4.000 (60 chats al día, unos 3.600). La suscripción incluye el asistente, las mejoras, el soporte, las copias y vigilancia 24/7, los informes y los mensajes incluidos. El 72 % de los consumidores es más probable que compre a una marca con la que puede hablar por mensajes (Kantar para Meta, 2025). Campañas por email, Instagram y Facebook sin gastar en WhatsApp." decoding="async" loading="lazy" src="img-20.webp"/><figcaption>Ejemplos calculados por IA WebDesign con atención 24/7 durante 30 días; los revisamos contigo con tus datos reales. Imagen ilustrativa creada con IA.</figcaption></figure>
-<div class="wa-card"><strong>Mensajes de WhatsApp incluidos al mes</strong>
-<table class="wa-table"><thead><tr><th>Pack</th><th>Incluidos</th><th>+1.000</th><th>+2.000</th><th>+3.000</th></tr></thead><tbody>
-<tr><td>Autónomo</td><td>1.000 · 45 €</td><td>70 €</td><td>95 €</td><td>120 €</td></tr>
-<tr><td>Negocio</td><td>2.000 · 75 €</td><td>100 €</td><td>125 €</td><td>150 €</td></tr>
-<tr><td>Pyme</td><td>4.000 · 149 €</td><td>174 €</td><td>199 €</td><td>224 €</td></tr></tbody></table>
-<p class="wa-small">Precio mensual de la suscripción. Cada bloque de 1.000 mensajes más suma 25 €/mes, y siempre te avisamos antes. La atención por tu web, email y Telegram no tiene límite. Las tarifas de WhatsApp las fija Meta; si cambian, te lo comunicamos con antelación.</p></div>
-<div class="wa-calc" aria-label="Calculadora de mensajes"><strong>Calcula tu caso</strong>
-<div class="wa-calc-row"><label>Chats al día <input id="waChats" type="number" min="0" max="2000" value="15" inputmode="numeric" enterkeyhint="done"></label>
-<label>Pack <select id="waPack"><option value="45|1000">Autónomo</option><option value="75|2000" selected>Negocio</option><option value="149|4000">Pyme</option></select></label>
-<label>Ticket medio de una venta (€) <input id="waTicket" type="number" min="1" max="100000" value="30" inputmode="numeric" enterkeyhint="done"></label></div>
-<p id="waResultado" class="wa-result" aria-live="polite"></p><div class="wa-paga" id="waPaga"><div class="wa-paga-cab"><span class="rv" data-pose="derecha" data-modo="meneo" data-frase="¡Se paga solo!" data-figura="frente"></span><div><strong>Tu asistente se paga solo</strong><p>Con todo lo que incluye tu pack, cada mes te basta con <b id="waPagaN">3</b> clientes que lleguen por cualquiera de estas tres vías:</p></div></div><ul class="wa-paga-lista"><li><b>Clientes que no pierdes</b><span>Responde al momento, también de noche y en festivos: quien te escribe a las 23:00 ya no se va a otro sitio.</span></li><li><b>Clientes que ganas</b><span>Avisa de novedades y promociones a quien ya mostró interés, con su permiso, y sin gastar en anuncios.</span></li><li><b>Agenda sin huecos</b><span>Recordatorios que reducen las ausencias y aviso de huecos libres a los clientes interesados.</span></li></ul><p class="wa-small">Y además: soporte, mejoras, copias de seguridad, vigilancia 24/7 e informes de actividad. Ejemplo orientativo con tus datos.</p></div>
-<p class="wa-small">«Ventas extra» = clientes que, sin respuesta rápida, se habrían ido a otro sitio.</p></div>
-</div><div aria-label="Comparativa detallada de servicios incluidos en los tres packs" class="pack-compare">
-<div class="pack-compare-head"><div class="eyebrow">Comparativa completa de servicios</div><h3>Todo lo que ofrece cada pack</h3><p>Funciones explicadas sin tecnicismos, para que puedas comparar de un vistazo.</p></div>
-<div class="pack-table-wrap"><table class="pack-table"><thead><tr><th>Servicio y qué hace</th><th>Autónomo</th><th>Negocio<br/><small>Recomendado</small></th><th>Pyme</th></tr></thead><tbody><tr><td><strong>Derivación a una persona</strong><span>Deriva reclamaciones, casos especiales, consultas sin información suficiente o audios que no se entienden a una persona, según el proceso acordado.</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Asistente WhatsApp y correo</strong><span>Responde consultas comunes con la información y el tono acordados.</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Catálogo y respuestas con IA</strong><span>Muestra tus productos o servicios y responde consultas con la información que nos facilites.</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Presupuestos y solicitudes</strong><span>Ordena peticiones y prepara presupuestos según las tarifas acordadas.</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Audios y varios idiomas</strong><span>Comprende notas de voz y puede responder en el idioma del cliente.</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Resúmenes configurables</strong><span>Reúne citas, correos, mensajes, presupuestos y tareas pendientes con la frecuencia acordada, según las herramientas conectadas.</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Enlace de pago</strong><span>Permite compartir con el cliente un enlace al método de pago acordado, sujeto a la configuración y compatibilidad.</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Control básico de stock</strong><span>Consulta el inventario disponible y ayuda a detectar productos con poco stock, si los datos están conectados.</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Acompañamiento cercano</strong><span>Apoyo para configurar el asistente y adaptarlo al negocio.</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Agenda conectada a Google Calendar</strong><span>Ayuda a organizar citas y gestionar cambios o cancelaciones.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Recordatorios de citas</strong><span>Envía avisos para ayudar a que el cliente recuerde su cita.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Depósito o fianza para reservar</strong><span>Opción de solicitar un anticipo al confirmar una reserva.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Avisos de huecos y promociones</strong><span>Contacta con personas interesadas que hayan aceptado recibir estos avisos.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Booksy, Fresha o Treatwell</strong><span>Se valora la conexión con la plataforma que ya utiliza el centro.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>CRM ligero: ficha sencilla de clientes</strong><span>Permite consultar visitas, servicios y próximos seguimientos en un mismo sitio.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Publicaciones en grupos de WhatsApp</strong><span>Programa avisos en grupos definidos; se revisan permisos y normas.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Bandeja compartida, usuarios y roles</strong><span>Reparte consultas entre el equipo y deja claro quién las está atendiendo.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Conexión con programas de gestión</strong><span>Se valora conectar Holded, Odoo, HubSpot, Sage u otras herramientas.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Presupuesto a albarán o seguimiento comercial</strong><span>Ayuda a pasar un presupuesto aceptado al proceso de trabajo definido.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Seguimiento del estado de pedidos o servicios</strong><span>Informa al cliente con el estado disponible en los datos del negocio.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Panel de actividad (KPI)</strong><span>Reúne datos acordados, como consultas recibidas y tiempos de respuesta.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Permisos y registro de comunicaciones</strong><span>Ayuda a organizar autorizaciones, preferencias y bajas.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr><tr><td><strong>Soporte prioritario y análisis periódico</strong><span>Incluye el acompañamiento y las revisiones definidos en el alcance.</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="No incluido" class="pack-no">—</span></td><td><span aria-label="Incluido" class="pack-check">✓</span></td></tr></tbody></table></div></div><div class="value-box" id="por-que-compensa">
-<h3 class="pack-details-title">Qué pagas con tu cuota, y por qué compensa</h3>
-<div class="value-grid">
-<div class="value-col"><strong>Lo que incluye</strong><ul>
-<li>Tu asistente configurado con tus servicios, precios y forma de hablar</li>
-<li>La IA y los servidores que lo hacen funcionar 24/7</li>
-<li>Los mensajes de WhatsApp de tu plan, por la vía oficial de Meta</li>
-<li>Mejoras continuas a medida que le enseñas más de tu negocio</li>
-<li>Soporte, copias de seguridad y vigilancia del servicio</li>
-<li>Informes de actividad y asesoramiento SEO/SEM</li></ul></div>
-<div class="value-col"><strong>Lo que te ahorras</strong><ul>
-<li>Contestar lo mismo una y otra vez, también de noche y en festivos</li>
-<li>Contratar a alguien solo para atender el móvil</li>
-<li>Clientes que se van a otro sitio porque nadie respondió a tiempo</li>
-<li>Huecos de agenda vacíos y citas olvidadas</li>
-<li>Sustos en la factura: los mensajes incluidos y los bloques extra tienen precio fijo</li></ul></div>
-<div class="value-col highlight"><strong>Por qué compensa</strong>
-<p class="value-big">3 ventas extra al mes</p>
-<p>Con un ticket medio de 30 €, eso basta para cubrir el pack Negocio. Todo lo demás es ganancia y tiempo para ti. <a href="#mensajes-whatsapp">Calcula tu caso</a>.</p>
-<p>Y tu número, protegido: trabajamos con la API oficial de WhatsApp y cumplimos sus normas, y el servicio está diseñado para cumplir el RGPD y el aviso de IA que exige la ley europea.</p></div>
-</div>
-<p class="pack-note">Configuración inicial: Autónomo desde 298 €, Negocio desde 498 € y Pyme desde 798 €. El precio final de Pyme se ajusta al equipo, las funciones y las conexiones. Las conexiones a calendario, pagos y otras aplicaciones se definen contigo y se prueban antes de activarlas; si alguna herramienta tuya tiene su propia suscripción, te lo decimos antes de empezar. La creación de páginas web se presupuesta aparte.</p>
-</div>
+  <section class="iw-seccion" id="que-incluye">
+    <div class="iw-envoltorio">
+      <div class="iw-seccion-cabecera">
+        <h2>Qué incluye</h2>
+        <p class="iw-seccion-lead">Todo lo necesario para que tu web funcione desde el primer día.</p>
+      </div>
+      <ul class="iw-incluye">
+        <li class="iw-incluye-item">Diseño adaptado a móvil</li>
+        <li class="iw-incluye-item">Textos claros</li>
+        <li class="iw-incluye-item">Dominio propio</li>
+        <li class="iw-incluye-item">Revisión antes de publicar</li>
+        <li class="iw-incluye-item">Correo de contacto</li>
+      </ul>
+    </div>
+  </section>
 
-</div>
-</section><section class="final-cta" id="contacto">
-<div class="wrap"><div class="eyebrow">Hablemos de tu negocio</div><h2>¿Qué te gustaría mejorar en tu negocio?</h2><p>Cuéntanos qué quieres organizar o mejorar y te ayudamos a dar el siguiente paso con un asistente de IA especializado en tu empresa.</p><div class="rv-fila" style="justify-content:center"><a class="button" href="https://wa.me/34685758321?text=Hola%2C%20quiero%20mejorar%20la%20atenci%C3%B3n%20de%20mi%20negocio">Hablemos de tu negocio</a><span class="rv" data-pose="derecha" data-modo="baila" data-frase="¡Me encantaría ayudarte!" data-figura="frente"></span></div><p class="contact-number">WhatsApp · +34 685 75 83 21</p><p class="contact-email">Correo: <a href="mailto:chat@ia-webdesing.es">chat@ia-webdesing.es</a></p><p class="mini-note">Cuéntanos qué tareas te quitan tiempo y te orientamos sobre el pack adecuado.</p></div>
-</section></main>
-<dialog aria-label="Vista ampliada del ejemplo" class="sample-lightbox" id="sample-lightbox"><div class="sample-lightbox-inner"><button aria-label="Cerrar imagen ampliada" class="sample-lightbox-close" type="button">×</button><img decoding="async" loading="lazy" alt=""/><figcaption></figcaption></div></dialog>
-<footer>
-<div class="wrap footer-row"><div class="footer-brand"><img decoding="async" loading="lazy" width="620" height="143" alt="Logo WebDesign" src="logo-ia-webdesign.webp"/><div class="footer-verse"><div class="footer-verse-title"><span aria-hidden="true" class="footer-verse-book"><svg fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 6.3C9.4 4.7 6.5 4.5 3.5 5.2v13c3-.7 5.9-.5 8.5 1.1 2.6-1.6 5.5-1.8 8.5-1.1v-13c-3-.7-5.9-.5-8.5 1.1Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path><path d="M12 6.3v13M6.5 8.5c1.2-.1 2.3.1 3.5.7M17.5 8.5c-1.2-.1-2.3.1-3.5.7" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></span><span>1. Proverbios 16:3</span></div><span class="footer-verse-quote">«Encomienda a Jehová tus obras, y tus pensamientos serán afirmados».</span></div><div class="footer-location">Desde Castellón de la Plana, Comunidad Valenciana · servicio en toda España.</div></div><div class="footer-copy"><strong>WebDesign · De autónomos a autónomos.</strong>Asistente de IA para WhatsApp y correo, organización de citas y presupuestos, y asesoramiento y gestión de presencia digital —incluido Instagram— para autónomos y pymes.<div class="socials"><a class="social-chip" href="preguntas-frecuentes.html">Preguntas frecuentes</a><a class="social-chip" href="https://wa.me/34685758321?text=INFO">WhatsApp · +34 685 75 83 21</a><a class="social-chip" href="mailto:chat@ia-webdesing.es" title="Escríbenos por correo">chat@ia-webdesing.es</a><a class="social-chip" href="https://www.instagram.com/ia_webdesing?exln=Z3VsYjVma2drYmxr&amp;utm_source=qr" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-chip" href="https://www.facebook.com/share/19nWuPdr1T/?mibextid=wwXIfr" rel="noopener noreferrer" target="_blank">Facebook</a></div></div></div>
-<p class="footer-legal"><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p></footer>
-<a aria-label="Escríbenos por WhatsApp con el mensaje INFO" class="whatsapp-float" href="https://wa.me/34685758321?text=INFO"><span class="rv rv-wa" data-pose="derecha" data-frase="¿Hablamos?"></span><img decoding="async" loading="lazy" width="1280" height="1283" alt="" aria-hidden="true" class="whatsapp-float-icon" src="img-19.webp"/><span>WhatsApp</span></a><script>
-(() => {
-  const header = document.getElementById('site-header');
-  const tab = document.getElementById('header-reopen-tab');
-  if (!header || !tab) return;
-  let lastY = window.scrollY;
-  let scheduled = false;
-  const showHeader = () => {
-    header.classList.remove('is-hidden');
-    header.removeAttribute('aria-hidden');
-    header.inert = false;
-    tab.classList.remove('is-visible');
-    tab.setAttribute('aria-expanded', 'true');
-  };
-  const hideHeader = () => {
-    header.classList.add('is-hidden');
-    header.setAttribute('aria-hidden', 'true');
-    header.inert = true;
-    tab.classList.add('is-visible');
-    tab.setAttribute('aria-expanded', 'false');
-  };
-  const onScroll = () => {
-    if (scheduled) return;
-    scheduled = true;
-    window.requestAnimationFrame(() => {
-      const currentY = Math.max(0, window.scrollY);
-      const movement = currentY - lastY;
-      if (currentY < 90) showHeader();
-      else if (movement > 7) hideHeader();
-      else if (movement < -5) showHeader();
-      lastY = currentY;
-      scheduled = false;
-    });
-  };
-  tab.addEventListener('click', (event) => {
-    showHeader();
-    if (event.detail === 0) header.querySelector('.nav-links a')?.focus({ preventScroll: true });
-  });
-  window.addEventListener('scroll', onScroll, { passive: true });
-})();
-</script>
-<script>
-(() => {
-  const dialog = document.getElementById('sample-lightbox');
-  if (!dialog) return;
-  const preview = dialog.querySelector('img');
-  const caption = dialog.querySelector('figcaption');
-  const close = dialog.querySelector('.sample-lightbox-close');
-  const openImage = (image) => {
-    preview.src = image.currentSrc || image.src;
-    preview.alt = image.alt || '';
-    caption.textContent = image.closest('figure')?.querySelector('figcaption')?.textContent || image.alt || '';
-    dialog.showModal();
-  };
-  document.querySelectorAll('#muestras .communication-examples img').forEach((image) => {
-    image.tabIndex = 0;
-    image.setAttribute('role', 'button');
-    image.setAttribute('aria-haspopup', 'dialog');
-    image.setAttribute('aria-label', `${image.alt}. Toca para ampliar`);
-    image.addEventListener('click', () => openImage(image));
-    image.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openImage(image); }
-    });
-  });
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { preview.removeAttribute('src'); });
-})();
-</script>
-<script>
-(function(){var c=document.getElementById('waChats'),p=document.getElementById('waPack'),t=document.getElementById('waTicket'),r=document.getElementById('waResultado');if(!c||!p||!r)return;
-var nf;try{nf=new Intl.NumberFormat('es-ES',{useGrouping:'always'})}catch(e){nf=new Intl.NumberFormat('es-ES')}function fmt(n){return nf.format(n)}
-function calc(){var chats=Math.max(0,Math.min(2000,parseInt(c.value,10)||0));var v=p.value.split('|'),base=+v[0],inc=+v[1];
-var msgs=Math.round(chats*30*2);var bloques=Math.max(0,Math.ceil((msgs-inc)/1000));var total=base+bloques*25;
-r.innerHTML='≈ <b>'+fmt(msgs)+' mensajes al mes</b>. '+(bloques?'Tu suscripción: <b>'+fmt(total)+' €/mes</b> ('+bloques+' bloque'+(bloques>1?'s':'')+' de 1.000 añadido'+(bloques>1?'s':'')+').':'Tu suscripción: <b>'+fmt(base)+' €/mes</b>, dentro de lo incluido.');
-var tk=Math.max(1,parseInt(t&&t.value,10)||30),ventas=Math.ceil(total/tk),pct=chats?Math.max(1,Math.ceil(ventas*100/(chats*30))):0;
-r.innerHTML+='<br>Con un ticket medio de '+fmt(tk)+' €, te bastan <b>'+fmt(ventas)+' venta'+(ventas>1?'s':'')+' extra al mes</b> para cubrir tu cuota'+(chats?' (menos del '+pct+' % de tus chats)':'')+'. <b>Tu pack se paga solo.</b>';var n=document.getElementById('waPagaN');if(n)n.textContent=fmt(ventas);}
-c.addEventListener('input',calc);document.addEventListener('touchstart',function(e){var a=document.activeElement;if(a&&(a===c||a===t)&&!e.target.closest('.wa-calc-row label'))a.blur();},{passive:true});[c,t].forEach(function(el){if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter')el.blur();});});p.addEventListener('change',calc);if(t)t.addEventListener('input',calc);calc();})();
-</script>
-<script>
-// Fotos de las tarjetas: al tocarlas se ven en grande en el visor de ejemplos
-(()=>{const d=document.getElementById('sample-lightbox');if(!d)return;const im=d.querySelector('img'),cap=d.querySelector('figcaption');
-document.querySelectorAll('.icon-foto img').forEach(i=>{i.style.cursor='zoom-in';i.addEventListener('click',()=>{im.src=i.dataset.grande||i.src;im.alt='';cap.textContent=(i.closest('.card')?.querySelector('h3')?.textContent||'')+' · Imagen ilustrativa creada con IA';d.showModal();});});})();
-</script>
-<script src="robot.js" defer></script>
+  <section class="iw-seccion" id="ejemplos">
+    <div class="iw-envoltorio">
+      <div class="iw-seccion-cabecera">
+        <h2>Ejemplos</h2>
+        <p class="iw-seccion-lead">Dos propuestas de demostración para que veas el tipo de web que hacemos.</p>
+      </div>
+      <div class="iw-ejemplos">
+        <a class="iw-ejemplo" href="demosweb/maktub.html">
+          <span class="iw-ejemplo-color iw-ejemplo-color--a" aria-hidden="true">
+            <span class="iw-mini-titulo"></span>
+            <span class="iw-mini-linea"></span>
+            <span class="iw-mini-linea iw-mini-linea--corta"></span>
+            <span class="iw-mini-boton"></span>
+          </span>
+          <div class="iw-ejemplo-texto">
+            <span class="iw-etiqueta">Propuesta de demostración</span>
+            <h3>Centro de estética</h3>
+            <p>Web de varias páginas con tratamientos, información del centro y contacto.</p>
+            <span class="iw-mas">Ver la propuesta →</span>
+          </div>
+        </a>
+        <a class="iw-ejemplo" href="demosweb/pizzeria2000.html">
+          <span class="iw-ejemplo-color iw-ejemplo-color--b" aria-hidden="true">
+            <span class="iw-mini-titulo"></span>
+            <span class="iw-mini-linea"></span>
+            <span class="iw-mini-linea iw-mini-linea--corta"></span>
+            <span class="iw-mini-boton"></span>
+          </span>
+          <div class="iw-ejemplo-texto">
+            <span class="iw-etiqueta">Propuesta de demostración</span>
+            <h3>Restaurante</h3>
+            <p>Web de varias páginas con carta, terraza, galería y cómo llegar.</p>
+            <span class="iw-mas">Ver la propuesta →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="iw-seccion" id="preguntas">
+    <div class="iw-envoltorio iw-preguntas">
+      <div class="iw-seccion-cabecera">
+        <h2>Preguntas rápidas</h2>
+        <p class="iw-seccion-lead">Lo que más nos preguntan antes de empezar.</p>
+      </div>
+      <details class="iw-detalle">
+        <summary>¿Necesito saber de tecnología?</summary>
+        <p>No. Nosotros nos encargamos de la parte técnica. Tú solo nos cuentas tu negocio y revisas la propuesta.</p>
+      </details>
+      <details class="iw-detalle">
+        <summary>¿Veré la web antes de publicarla?</summary>
+        <p>Sí, siempre. Te enseñamos cómo quedaría y no se publica hasta que estés de acuerdo.</p>
+      </details>
+      <details class="iw-detalle">
+        <summary>¿Puedo usar mi dominio?</summary>
+        <p>Sí. Si ya tienes un dominio, lo usamos para tu nueva web.</p>
+      </details>
+      <details class="iw-detalle">
+        <summary>¿Cuánto cuesta mi web?</summary>
+        <p>Depende de cuántas páginas necesites. Te enviamos un presupuesto cerrado por correo antes de empezar, sin compromiso.</p>
+      </details>
+      <details class="iw-detalle">
+        <summary>¿Qué necesito para empezar?</summary>
+        <p>Solo contarnos a qué se dedica tu negocio y qué quieres que encuentren tus clientes. Si tienes logotipo y fotos, los usamos; si no, te ayudamos.</p>
+      </details>
+      <details class="iw-detalle">
+        <summary>¿Quién es el titular?</summary>
+        <p>Blackservice S.A.S.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="iw-seccion" id="contacto">
+    <div class="iw-envoltorio">
+      <div class="iw-contacto-caja">
+        <h2>¿Empezamos tu web?</h2>
+        <p>Escríbenos y cuéntanos qué necesitas. Te contestamos por correo.</p>
+        <a class="iw-boton" href="mailto:info@apibusiness.app?subject=Pedir%20presupuesto%20web">Pedir presupuesto</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="iw-pie">
+  <div class="iw-envoltorio">
+    <nav class="iw-pie-enlaces" aria-label="Enlaces legales">
+      <a href="/aviso-legal.html">Aviso legal</a>
+      <a href="/privacidad.html">Privacidad</a>
+      <a href="/cookies.html">Cookies</a>
+    </nav>
+    <p class="iw-copyright">© 2019–2026 Blackservice S.A.S.</p>
+  </div>
+</footer>
 </body>
 </html>

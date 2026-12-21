@@ -3,32 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de cookies · WebDesign</title>
-<meta name="description" content="Política de cookies de IA WebDesign: qué cookies usa este sitio y cómo gestionarlas.">
-  <link rel="canonical" href="https://www.ia-webdesing.es/cookies.html">
-<link rel="icon" type="image/png" href="favicon.png">
+<title>Política de cookies | IA WebDesign</title>
+<meta name="description" content="Política de cookies de IA WebDesign: esta web no utiliza cookies de seguimiento.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://www.ia-webdesing.es/cookies.html">
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>
-:root{--ink:#080B12;--panel:#101722;--gold:#C5A15A;--gold-light:#ead5a8;--white:#f8f8f6;--muted:#c1c8d1}
+:root{
+  --tinta:#14213D;
+  --papel:#F6F1E7;
+  --ocre:#C8791F;
+  --ocre-texto:#8A5212;
+  --linea:#DDD5C3;
+  --apagado:#4B5566;
+  --blanco:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 0,#17243a 0,transparent 55%),var(--ink);color:var(--white);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px}
-main{width:min(820px,100%);border:1px solid rgba(197,161,90,.34);border-radius:18px;background:var(--panel);padding:32px 28px;text-align:left}
-.tag{display:inline-block;color:var(--gold-light);border:1px solid rgba(197,161,90,.34);border-radius:30px;padding:5px 12px;font-size:.78rem;letter-spacing:.06em}
-h1{font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.15;margin:16px 0 12px}
-p{color:var(--muted);margin:0 0 14px}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-a.button{display:inline-block;border-radius:99px;padding:11px 18px;font-weight:700;text-decoration:none;background:var(--gold);color:#111}
-a.outline{background:transparent;color:var(--gold-light);border:1px solid rgba(197,161,90,.6)}
-h2{font-size:1.15rem;margin:26px 0 8px;color:var(--gold-light)} li{color:var(--muted);margin:4px 0} a{color:var(--gold-light)} .pendiente{background:#5a3b00;color:#ffd98a;padding:0 4px;border-radius:4px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--papel);
+  color:var(--tinta);
+  font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+h1,h2,h3{
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  color:var(--tinta);
+}
+a{color:var(--tinta)}
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:3px solid var(--tinta);
+  outline-offset:3px;
+  border-radius:2px;
+}
+.iw-envoltorio{width:min(1080px,100% - 40px);margin-inline:auto}
+.iw-cabecera{
+  background:var(--blanco);
+  border-bottom:1px solid var(--linea);
+}
+.iw-barra{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px 24px;
+  flex-wrap:wrap;
+  padding:14px 0;
+}
+.iw-marca{display:inline-flex;align-items:center;min-height:44px}
+.iw-marca img{display:block;width:180px;height:auto}
+.iw-menu ul{
+  display:flex;
+  gap:8px 22px;
+  flex-wrap:wrap;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.iw-menu a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration:none;
+  color:var(--tinta);
+  font-weight:600;
+  font-size:.95rem;
+}
+.iw-menu a:hover{color:var(--ocre-texto);text-decoration:underline}
+.iw-legal{padding:clamp(44px,7vw,76px) 0}
+.iw-legal-caja{max-width:820px}
+h1{
+  font-size:clamp(2.1rem,5vw,3.2rem);
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:-.02em;
+  margin:0 0 20px;
+}
+.iw-legal h2{
+  font-size:clamp(1.3rem,3vw,1.6rem);
+  line-height:1.2;
+  letter-spacing:-.01em;
+  margin:34px 0 10px;
+}
+.iw-legal p{color:var(--apagado);margin:0 0 14px;max-width:68ch}
+.iw-legal ul{margin:0 0 14px;padding-left:22px;color:var(--apagado);max-width:68ch}
+.iw-legal li{margin:4px 0}
+.iw-legal strong{color:var(--tinta)}
+.iw-legal a{color:var(--ocre-texto);font-weight:600}
+.iw-legal a:hover{text-decoration:underline}
+.iw-pie{
+  border-top:1px solid var(--linea);
+  background:var(--blanco);
+  padding:26px 0 34px;
+  font-size:.92rem;
+  color:var(--apagado);
+}
+.iw-pie-enlaces{display:flex;gap:8px 24px;flex-wrap:wrap;margin:0 0 12px}
+.iw-pie-enlaces a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--tinta);
+  font-weight:600;
+  text-decoration:none;
+}
+.iw-pie-enlaces a:hover{text-decoration:underline}
+.iw-copyright{margin:0}
+@media (max-width:520px){
+  .iw-marca img{width:150px}
+  .iw-menu ul{gap:4px 16px}
+  .iw-legal{padding:40px 0}
+}
 </style>
 </head>
 <body>
-<main>
-<span class="tag">WEBDESIGN</span>
-<h1>Política de cookies</h1>
-<p>Esta web no instala cookies propias ni de terceros para analítica ni publicidad, por eso no te mostramos ningún aviso de cookies.</p>
-<p>La demo del ChatWeb usa una comprobación anti-bots de Cloudflare (Turnstile) para evitar abusos, y puede guardar en tu navegador ajustes técnicos que necesita para funcionar. No se usan para seguirte ni para publicidad.</p>
-<p>Si en el futuro añadimos cookies que necesiten tu permiso, te lo pediremos antes y actualizaremos esta página.</p>
-<p style="margin-top:28px"><a href="index.html">Volver al inicio</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p>
+<header class="iw-cabecera">
+  <div class="iw-envoltorio iw-barra">
+    <a class="iw-marca" href="/" aria-label="IA WebDesign, ir al inicio">
+      <img src="/logo-ia-webdesign.webp" alt="IA WebDesign" width="620" height="143">
+    </a>
+    <nav class="iw-menu" aria-label="Menú principal">
+      <ul>
+        <li><a href="/#que-hacemos">Qué hacemos</a></li>
+        <li><a href="/#como-trabajamos">Cómo trabajamos</a></li>
+        <li><a href="/#que-incluye">Qué incluye</a></li>
+        <li><a href="/#ejemplos">Ejemplos</a></li>
+        <li><a href="/#preguntas">Preguntas</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="iw-legal">
+    <div class="iw-envoltorio iw-legal-caja">
+      <h1>Política de cookies</h1>
+      <p>Esta web no usa cookies propias ni de terceros, ni para analítica ni para publicidad. Por eso no te mostramos ningún aviso de cookies.</p>
+      <p>Si en el futuro añadimos cookies que necesiten tu permiso, te lo pediremos antes y actualizaremos esta página.</p>
+    </div>
+  </section>
 </main>
+
+<footer class="iw-pie">
+  <div class="iw-envoltorio">
+    <nav class="iw-pie-enlaces" aria-label="Enlaces legales">
+      <a href="/aviso-legal.html">Aviso legal</a>
+      <a href="/privacidad.html">Privacidad</a>
+      <a href="/cookies.html">Cookies</a>
+    </nav>
+    <p class="iw-copyright">© 2019–2026 Blackservice S.A.S.</p>
+  </div>
+</footer>
 </body>
 </html>

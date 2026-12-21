@@ -3,33 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Página no encontrada · WebDesign</title>
+<title>Página no encontrada | IA WebDesign</title>
+<link rel="canonical" href="https://www.ia-webdesing.es/404.html">
+<meta name="description" content="Página no encontrada. Vuelve al inicio de IA WebDesign, creación de páginas web para negocios.">
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>
-:root{--ink:#080B12;--panel:#101722;--gold:#C5A15A;--gold-light:#ead5a8;--white:#f8f8f6;--muted:#c1c8d1}
+:root{
+  --tinta:#14213D;
+  --papel:#F6F1E7;
+  --ocre:#C8791F;
+  --ocre-texto:#8A5212;
+  --linea:#DDD5C3;
+  --apagado:#4B5566;
+  --blanco:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 0,#17243a 0,transparent 55%),var(--ink);color:var(--white);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px}
-main{width:min(820px,100%);border:1px solid rgba(197,161,90,.34);border-radius:18px;background:var(--panel);padding:32px 28px;text-align:left}
-.tag{display:inline-block;color:var(--gold-light);border:1px solid rgba(197,161,90,.34);border-radius:30px;padding:5px 12px;font-size:.78rem;letter-spacing:.06em}
-h1{font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.15;margin:16px 0 12px}
-p{color:var(--muted);margin:0 0 14px}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-a.button{display:inline-block;border-radius:99px;padding:11px 18px;font-weight:700;text-decoration:none;background:var(--gold);color:#111}
-a.outline{background:transparent;color:var(--gold-light);border:1px solid rgba(197,161,90,.6)}
-h2{font-size:1.15rem;margin:26px 0 8px;color:var(--gold-light)} li{color:var(--muted);margin:4px 0} a{color:var(--gold-light)} .pendiente{background:#5a3b00;color:#ffd98a;padding:0 4px;border-radius:4px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--papel);
+  color:var(--tinta);
+  font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+h1,h2,h3{
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  color:var(--tinta);
+}
+a{color:var(--tinta)}
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:3px solid var(--tinta);
+  outline-offset:3px;
+  border-radius:2px;
+}
+.iw-envoltorio{width:min(1080px,100% - 40px);margin-inline:auto}
+.iw-cabecera{
+  background:var(--blanco);
+  border-bottom:1px solid var(--linea);
+}
+.iw-barra{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px 24px;
+  flex-wrap:wrap;
+  padding:14px 0;
+}
+.iw-marca{display:inline-flex;align-items:center;min-height:44px}
+.iw-marca img{display:block;width:180px;height:auto}
+.iw-menu ul{
+  display:flex;
+  gap:8px 22px;
+  flex-wrap:wrap;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.iw-menu a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration:none;
+  color:var(--tinta);
+  font-weight:600;
+  font-size:.95rem;
+}
+.iw-menu a:hover{color:var(--ocre-texto);text-decoration:underline}
+.iw-404{padding:clamp(56px,10vw,110px) 0}
+.iw-404-caja{max-width:620px;margin-inline:auto;text-align:center}
+h1{
+  font-size:clamp(2.1rem,5vw,3.2rem);
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:-.02em;
+  margin:0 0 16px;
+}
+.iw-404-caja p{color:var(--apagado);margin:0 auto 28px;max-width:48ch}
+.iw-acciones{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.iw-boton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:12px 26px;
+  background:var(--tinta);
+  color:var(--papel);
+  border:2px solid var(--tinta);
+  border-radius:4px;
+  font:700 1rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  text-decoration:none;
+}
+.iw-boton:hover{background:#0B1730;border-color:#0B1730;color:var(--blanco)}
+.iw-boton--claro{background:var(--blanco);color:var(--tinta)}
+.iw-boton--claro:hover{background:var(--papel);border-color:var(--tinta);color:var(--tinta)}
+.iw-pie{
+  border-top:1px solid var(--linea);
+  background:var(--blanco);
+  padding:26px 0 34px;
+  font-size:.92rem;
+  color:var(--apagado);
+}
+.iw-pie-enlaces{display:flex;gap:8px 24px;flex-wrap:wrap;margin:0 0 12px}
+.iw-pie-enlaces a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--tinta);
+  font-weight:600;
+  text-decoration:none;
+}
+.iw-pie-enlaces a:hover{text-decoration:underline}
+.iw-copyright{margin:0}
+@media (max-width:520px){
+  .iw-marca img{width:150px}
+  .iw-menu ul{gap:4px 16px}
+  .iw-404{padding:44px 0}
+}
 </style>
-<link rel="stylesheet" href="/robot.css">
 </head>
 <body>
-<main style="text-align:center">
-<div class="rv-centro"><span class="rv" data-pose="derecha" data-modo="piensa" data-frase="Mmm… esta página se perdió" data-figura="frente"></span></div>
-<span class="tag">WEBDESIGN</span>
-<h1>Esta página no existe</h1>
-<p>Puede que el enlace haya cambiado. Vuelve al inicio o pruébanos directamente: nuestro asistente te responde en segundos.</p>
-<div class="actions"><a class="button" href="/">Ir al inicio</a><a class="button outline" href="/modo-de-prueba.html">Prueba ChatWeb</a><a class="button outline" href="https://wa.me/34685758321?text=INFO">WhatsApp</a></div>
-<p style="margin-top:24px">¡La tecnología del futuro, trabajando para tu negocio hoy!</p>
+<header class="iw-cabecera">
+  <div class="iw-envoltorio iw-barra">
+    <a class="iw-marca" href="/" aria-label="IA WebDesign, ir al inicio">
+      <img src="/logo-ia-webdesign.webp" alt="IA WebDesign" width="620" height="143">
+    </a>
+    <nav class="iw-menu" aria-label="Menú principal">
+      <ul>
+        <li><a href="/#que-hacemos">Qué hacemos</a></li>
+        <li><a href="/#como-trabajamos">Cómo trabajamos</a></li>
+        <li><a href="/#que-incluye">Qué incluye</a></li>
+        <li><a href="/#ejemplos">Ejemplos</a></li>
+        <li><a href="/#preguntas">Preguntas</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="iw-404">
+    <div class="iw-envoltorio iw-404-caja">
+      <h1>Esta página no existe</h1>
+      <p>Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos por correo.</p>
+      <div class="iw-acciones">
+        <a class="iw-boton" href="/index.html">Ir al inicio</a>
+        <a class="iw-boton iw-boton--claro" href="mailto:info@apibusiness.app">info@apibusiness.app</a>
+      </div>
+    </div>
+  </section>
 </main>
-<script src="/robot.js" defer></script>
+
+<footer class="iw-pie">
+  <div class="iw-envoltorio">
+    <nav class="iw-pie-enlaces" aria-label="Enlaces legales">
+      <a href="/aviso-legal.html">Aviso legal</a>
+      <a href="/privacidad.html">Privacidad</a>
+      <a href="/cookies.html">Cookies</a>
+    </nav>
+    <p class="iw-copyright">© 2019–2026 Blackservice S.A.S.</p>
+  </div>
+</footer>
 </body>
 </html>
