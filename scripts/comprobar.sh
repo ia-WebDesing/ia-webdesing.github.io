@@ -602,8 +602,8 @@ for raiz, dirs, ficheros in os.walk(ROOT):
             try:
                 if hashlib.md5(open(ap, "rb").read()).hexdigest() == MD5_LOGO_AJENO:
                     rojo(rp + ": es el logo de la otra marca")
-            except Exception:
-                pass
+            except Exception as e:
+                rojo(rp + ": no se puede leer la imagen para comparar el logo (" + str(e) + ")")
         # (b) texto de la otra marca (se permite solo el correo de contacto)
         if low.endswith(EXT_TEXTO) and f not in STUBS:
             try:
