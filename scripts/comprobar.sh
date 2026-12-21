@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Comprobación real de la web estática (sin red).
 # Uso: bash scripts/comprobar.sh [todo|rapido]   (el argumento se ignora)
+# CÓDIGO DE SALIDA: 0 = VERDE (todo correcto); 1 = ROJO (hay fallos, se listan arriba
+# del resultado). Quien lo llame (candado de entrega, CI) debe tratar cualquier salida
+# distinta de 0 como fallo. Falla también si faltan los ficheros imprescindibles de marca.
 
 set -u
 set -o pipefail
@@ -131,6 +134,14 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             text_files.append(full)
 
 
+def tiene_noindex(p):
+    for d, _line in p.metas:
+        if (d.get("name") or "").lower() == "robots":
+            if "noindex" in (d.get("content") or "").lower():
+                return True
+    return False
+
+
 def leer(path):
     with open(path, "r", encoding="utf-8", errors="replace") as f:
         return f.read()
@@ -191,7 +202,13 @@ for path in html_files:
         if "canonical" in (d.get("rel") or "").lower().split():
             canon = (d.get("href") or "").strip()
             break
-    if canon is None and not relp(ap).startswith("demosweb/"):  # DEMOS-CANONICAL-PENDIENTE
+    # 404.html se sirve en cualquier ruta inexistente: un canonical fijo sería engañoso.
+    if relp(ap) == "404.html":
+        if canon is not None:
+            rojo("404.html: no debe llevar canonical (se sirve en cualquier ruta)")
+        if not tiene_noindex(p):
+            rojo("404.html: falta noindex en <meta name=\"robots\">")
+    elif canon is None and not relp(ap).startswith("demosweb/"):  # DEMOS-CANONICAL-PENDIENTE
         rojo(relp(ap) + ': falta <link rel="canonical">')
     elif canon is not None and not re.match(r"^https://", canon, re.I):
         rojo(relp(ap) + ": canonical no es una URL absoluta https (" + canon + ")")
@@ -203,6 +220,11 @@ for path in html_files:
             break
     if not desc or not desc.strip():
         rojo(relp(ap) + ': falta <meta name="description"> con contenido')
+
+# --- 1b. Ficheros imprescindibles de marca (si faltan, ROJO) -------------------
+for imprescindible in ("logo-ia-webdesign.webp", "favicon.png", "og-imagen.jpg", "index.html"):
+    if not os.path.isfile(os.path.join(ROOT, imprescindible)):
+        rojo("falta el fichero imprescindible " + imprescindible)
 
 # --- 2. Enlaces y recursos locales ------------------------------------------
 LOCAL_HOSTS = (
@@ -434,12 +456,7 @@ for path in text_files:
             rojo(relp(ap) + ":" + str(i) + ": contiene arroba de ancho completo (＠)")
 
 # --- 4. sitemap.xml ----------------------------------------------------------
-def tiene_noindex(p):
-    for d, _line in p.metas:
-        if (d.get("name") or "").lower() == "robots":
-            if "noindex" in (d.get("content") or "").lower():
-                return True
-    return False
+
 
 
 def tiene_refresh(p):
