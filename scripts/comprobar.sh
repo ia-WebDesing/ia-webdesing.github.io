@@ -132,7 +132,7 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
 
 
 def leer(path):
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
         return f.read()
 
 
@@ -220,6 +220,8 @@ def ruta_local_desde_absoluta(path):
     raiz = os.path.normpath(ROOT)
     if destino != raiz and not destino.startswith(raiz + os.sep):
         return os.path.join(raiz, "__fuera_de_la_raiz__")
+    if destino == raiz:
+        return os.path.join(raiz, "index.html")
     return destino
 
 
@@ -591,7 +593,7 @@ for raiz, dirs, ficheros in os.walk(ROOT):
                 t = open(ap, encoding="utf-8", errors="replace").read()
             except Exception:
                 continue
-            t2 = t.replace("info@" + "apibusiness.app", "")
+            t2 = re.sub(re.escape("info@" + "apibusiness.app"), "", t, flags=re.I)
             m = PROHIBIDO_AJENO.search(t2)
             if m:
                 rojo(rp + ": menciona la otra marca (" + m.group(0) + ")")
