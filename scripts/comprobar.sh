@@ -602,7 +602,7 @@ for raiz, dirs, ficheros in os.walk(ROOT):
 
 # (c) JSON-LD de la portada: Organization con logo y sin sameAs
 try:
-    ix = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    ix = open(os.path.join(ROOT, "index.html"), encoding="utf-8", errors="replace").read()
     bloques = re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', ix, re.S)
     if not bloques:
         rojo("index.html: falta JSON-LD")
@@ -644,8 +644,8 @@ try:
     except Exception as e:
         rojo("og-imagen.jpg ilegible (" + str(e) + ")")
     # (f) clases CSS de la portada con prefijo iw-
-    for m in re.finditer(r'class="([^"]*)"', ix):
-        for c in m.group(1).split():
+    for m in re.finditer(r'class=(?:"([^"]*)"|\'([^\']*)\')', ix):
+        for c in (m.group(1) or m.group(2) or "").split():
             if not c.startswith("iw-"):
                 rojo("index.html: clase sin prefijo iw- (" + c + ")")
     # (g) sin scripts ni hojas externas
@@ -653,7 +653,7 @@ try:
         rojo("index.html: script externo " + m.group(1))
     for m in re.finditer(r'<link[^>]*rel="(?:stylesheet|preload|preconnect)"[^>]*href="(https?:[^"]+)"', ix):
         rojo("index.html: recurso externo " + m.group(1))
-except FileNotFoundError:
+except OSError:
     rojo("falta index.html")
 
 # (e) llms.txt existe
