@@ -431,14 +431,22 @@ for pat in PERSONALES:
 def _tel_ok(rp, t):
     return ("tel:+34614087896" in t) and ("614 08 78 96" in t) and ("wa.me/34614087896" in t)
 
-_prop = {rp: leer(os.path.join(ROOT, rp)) for rp in ("index.html", "404.html", "aviso-legal.html", "llms.txt")}
+_prop = {}
+for rp in ("index.html", "404.html", "aviso-legal.html", "privacidad.html", "llms.txt"):
+    try:
+        _prop[rp] = leer(os.path.join(ROOT, rp))
+    except (OSError, UnicodeDecodeError) as e:
+        rojo(rp + ": no se puede leer para comprobar el teléfono (" + str(e) + ")")
 for rp, t in _prop.items():
     if rp == "llms.txt":
         if not ("614 08 78 96" in t and "wa.me/34614087896" in t):
             rojo(rp + ": falta el teléfono 614 08 78 96 o el enlace de WhatsApp")
+    elif rp == "privacidad.html":
+        if not ("tel:+34614087896" in t and "614 08 78 96" in t):
+            rojo(rp + ": falta tel:+34614087896 o el texto 614 08 78 96")
     elif not _tel_ok(rp, t):
         rojo(rp + ": falta tel:+34614087896, el texto 614 08 78 96 o el enlace wa.me/34614087896")
-if '"telephone": "+34614087896"' not in _prop["index.html"]:
+if '"telephone": "+34614087896"' not in _prop.get("index.html", ""):
     rojo("index.html: falta telephone +34614087896 en el JSON-LD")
 _viejo = "685" + " 75 83 21"
 _viejo2 = "34" + "685758321"
