@@ -468,7 +468,11 @@ for path in text_files:
     rp = relp(os.path.abspath(path))
     if rp.startswith("demosweb/"):
         continue
-    tt = leer(path)
+    try:
+        tt = leer(path)
+    except (OSError, UnicodeDecodeError) as e:
+        rojo(rp + ": no se puede leer (" + str(e) + ")")
+        continue
     if _viejo in tt or _viejo2 in tt:
         rojo(rp + ": aparece el teléfono antiguo; el de esta web es 614 08 78 96")
 
@@ -735,7 +739,11 @@ for nombre in ("404.html", "aviso-legal.html", "privacidad.html", "cookies.html"
     ap = os.path.join(ROOT, nombre)
     if not os.path.isfile(ap):
         continue
-    t = open(ap, encoding="utf-8", errors="replace").read()
+    try:
+        t = open(ap, encoding="utf-8", errors="replace").read()
+    except OSError as e:
+        rojo(nombre + ": no se puede leer (" + str(e) + ")")
+        continue
     for m in re.finditer(r'\b(?:href|src)="([^"]*)"', t):
         u = m.group(1)
         if u == "" or u.startswith(("/", "#", "mailto:", "tel:", "https://", "http://", "data:")):
