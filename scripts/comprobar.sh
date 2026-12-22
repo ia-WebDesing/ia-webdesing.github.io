@@ -634,7 +634,7 @@ try:
         nodos = datos.get("@graph", [datos]) if isinstance(datos, dict) else datos
         if any(isinstance(n, dict) and "sameAs" in n for n in nodos):
             rojo("index.html: JSON-LD con sameAs")
-        orgs = [n for n in nodos if isinstance(n, dict) and n.get("@type") == "Organization"]
+        orgs = [n for n in nodos if isinstance(n, dict) and (n.get("@type") == "Organization" or (isinstance(n.get("@type"), list) and "Organization" in n.get("@type")))]
         if not orgs:
             rojo("index.html: JSON-LD sin Organization")
         for o in orgs:
