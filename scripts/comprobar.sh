@@ -73,6 +73,10 @@ class Analizador(HTMLParser):
         self.resources = []
         self.ids = set()
         self.inline_styles = []
+        self.clases = []
+        self.jsonld = []
+        self._in_ld = False
+        self._ld_buf = []
 
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
@@ -86,6 +90,11 @@ class Analizador(HTMLParser):
             self.ids.add(d["name"])
         if d.get("style"):
             self.inline_styles.append(d["style"])
+        if d.get("class"):
+            self.clases.extend(d["class"].split())
+        if tag == "script" and "ld+json" in (d.get("type") or "").lower():
+            self._in_ld = True
+            self._ld_buf = []
         if tag == "title":
             self._in_title += 1
         elif tag == "style":
@@ -107,12 +116,17 @@ class Analizador(HTMLParser):
         elif tag == "style" and self._in_style > 0:
             self._in_style -= 1
             self.style_texts.append("".join(self._style_buf))
+        elif tag == "script" and self._in_ld:
+            self._in_ld = False
+            self.jsonld.append("".join(self._ld_buf))
 
     def handle_data(self, data):
         if self._in_title > 0:
             self.title_parts.append(data)
         if self._in_style > 0:
             self._style_buf.append(data)
+        if self._in_ld:
+            self._ld_buf.append(data)
 
 
 # --- Ficheros a analizar -----------------------------------------------------
@@ -631,15 +645,18 @@ for raiz, dirs, ficheros in os.walk(ROOT):
             rojo(rp + ": fichero con nombre de la otra marca")
         if low.endswith((".webp", ".png", ".jpg", ".jpeg", ".svg", ".gif", ".ico")):
             try:
-                if hashlib.md5(open(ap, "rb").read()).hexdigest() == MD5_LOGO_AJENO:
+                with open(ap, "rb") as fimg:
+                    datos_img = fimg.read()
+                if hashlib.md5(datos_img).hexdigest() == MD5_LOGO_AJENO:
                     rojo(rp + ": es el logo de la otra marca")
-            except Exception as e:
+            except OSError as e:
                 rojo(rp + ": no se puede leer la imagen para comparar el logo (" + str(e) + ")")
         # (b) texto de la otra marca (se permite solo el correo de contacto)
         if low.endswith(EXT_TEXTO) and f not in STUBS:
             try:
                 t = open(ap, encoding="utf-8", errors="replace").read()
-            except Exception:
+            except OSError as e:
+                rojo(rp + ": no se puede leer para comprobar la marca ajena (" + str(e) + ")")
                 continue
             t2 = re.sub(re.escape("info@" + "apibusiness.app"), "", t, flags=re.I)
             m = PROHIBIDO_AJENO.search(t2)
@@ -651,9 +668,11 @@ for raiz, dirs, ficheros in os.walk(ROOT):
                     rojo(rp + ": contiene precios o cifras de dinero")
 
 # (c) JSON-LD de la portada: Organization con logo y sin sameAs
-try:
-    ix = open(os.path.join(ROOT, "index.html"), encoding="utf-8", errors="replace").read()
-    bloques = re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', ix, re.S)
+_pix, _err_ix = obtener_parser(os.path.join(ROOT, "index.html"))
+if _pix is None:
+    rojo("index.html: no se puede analizar (" + str(_err_ix) + ")")
+else:
+    bloques = _pix.jsonld
     if not bloques:
         rojo("index.html: falta JSON-LD")
     for b in bloques:
@@ -672,11 +691,12 @@ try:
             if not o.get("logo"):
                 rojo("index.html: Organization sin logo")
     # (d) og:image oficial y de 1200x630
-    mog = re.search(r'property="og:image"\s+content="([^"]+)"', ix)
-    if not mog or not mog.group(1).endswith("/og-imagen.jpg"):
+    ogs = [d.get("content", "") for d, _l in _pix.metas if (d.get("property") or "").lower() == "og:image"]
+    if not ogs or not ogs[0].endswith("/og-imagen.jpg"):
         rojo("index.html: og:image no es og-imagen.jpg")
     try:
-        d = open(os.path.join(ROOT, "og-imagen.jpg"), "rb").read()
+        with open(os.path.join(ROOT, "og-imagen.jpg"), "rb") as fog:
+            d = fog.read()
         i = 2
         w = h = None
         while i < len(d):
@@ -694,17 +714,17 @@ try:
     except Exception as e:
         rojo("og-imagen.jpg ilegible (" + str(e) + ")")
     # (f) clases CSS de la portada con prefijo iw-
-    for m in re.finditer(r'class=(?:"([^"]*)"|\'([^\']*)\')', ix):
-        for c in (m.group(1) or m.group(2) or "").split():
-            if not c.startswith("iw-"):
-                rojo("index.html: clase sin prefijo iw- (" + c + ")")
+    for c in _pix.clases:
+        if not c.startswith("iw-"):
+            rojo("index.html: clase sin prefijo iw- (" + c + ")")
     # (g) sin scripts ni hojas externas
-    for m in re.finditer(r'<script[^>]*\ssrc="([^"]+)"', ix):
-        rojo("index.html: script externo " + m.group(1))
-    for m in re.finditer(r'<link[^>]*rel="(?:stylesheet|preload|preconnect)"[^>]*href="(https?:[^"]+)"', ix):
-        rojo("index.html: recurso externo " + m.group(1))
-except OSError:
-    rojo("falta index.html")
+    for tag, d, _l in _pix.resources:
+        if tag == "script" and d.get("src"):
+            rojo("index.html: script externo " + d["src"])
+    for d, _l in _pix.links:
+        rel = (d.get("rel") or "").lower().split()
+        if any(r in ("stylesheet", "preload", "preconnect") for r in rel) and re.match(r"https?:", d.get("href") or "", re.I):
+            rojo("index.html: recurso externo " + d["href"])
 
 # (e) llms.txt existe
 if not os.path.isfile(os.path.join(ROOT, "llms.txt")):
