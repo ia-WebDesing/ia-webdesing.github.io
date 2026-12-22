@@ -427,6 +427,29 @@ for pat in PERSONALES:
     except re.error as e:
         rojo("configuración: patrón personal no válido (" + pat + "): " + str(e))
 
+# --- Teléfono y WhatsApp propios de la web (orden de Kamilo, 21/12) ---------
+def _tel_ok(rp, t):
+    return ("tel:+34614087896" in t) and ("614 08 78 96" in t) and ("wa.me/34614087896" in t)
+
+_prop = {rp: leer(os.path.join(ROOT, rp)) for rp in ("index.html", "404.html", "aviso-legal.html", "llms.txt")}
+for rp, t in _prop.items():
+    if rp == "llms.txt":
+        if not ("614 08 78 96" in t and "wa.me/34614087896" in t):
+            rojo(rp + ": falta el teléfono 614 08 78 96 o el enlace de WhatsApp")
+    elif not _tel_ok(rp, t):
+        rojo(rp + ": falta tel:+34614087896, el texto 614 08 78 96 o el enlace wa.me/34614087896")
+if '"telephone": "+34614087896"' not in _prop["index.html"]:
+    rojo("index.html: falta telephone +34614087896 en el JSON-LD")
+_viejo = "685" + " 75 83 21"
+_viejo2 = "34" + "685758321"
+for path in text_files:
+    rp = relp(os.path.abspath(path))
+    if rp.startswith("demosweb/"):
+        continue
+    tt = leer(path)
+    if _viejo in tt or _viejo2 in tt:
+        rojo(rp + ": aparece el teléfono antiguo; el de esta web es 614 08 78 96")
+
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 EMAIL_PERMITIDO = "info@apibusiness.app"
 ARROBA_ANCHA = "＠"
